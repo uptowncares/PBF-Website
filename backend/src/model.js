@@ -36,9 +36,6 @@ const volunteerModel = mongoose.model('new-volunteer', volunteerSchema, 'Volunte
 const metricsModel = mongoose.model('metricsObject', metricsScehma, 'site-metrics');
 
 
-const initalMetrics = metricsModel({totalVisits: 0});
-initalMetrics.save();
-
 const add_new_volunteer = async(name, email, event, date, description) => {
     const newVolunteer = volunteerModel({name: name, email: email, event: event, date: date, description: description});
     try{
