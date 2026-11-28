@@ -8,9 +8,6 @@ const model = require('./model.js');
 const utils = require("./utils.js");
 const PORT = process.env.PORT || 3000;
 
-
-console.log(utils.addressInstructions['serve-a-soul']);
-
 app.use(express.json());
 app.use(cors({
     origin : "https://peggybeatricefoundation.org",

@@ -14,11 +14,15 @@ document.addEventListener("DOMContentLoaded", () => {
 
 const metrics = async() => {
     if(!(sessionStorage.getItem("visitation"))){
-        const response = await fetch("https://pbf-website.onrender.com/increment-visits", {
-            method: "PUT"
-        });
-        if(response.status == 200){
-            sessionStorage.setItem("visitation", "true");
+        try{
+            const response = await fetch("https://pbf-website.onrender.com/increment-visits", {
+                method: "PUT"
+            });
+            if(response.status == 200){
+                sessionStorage.setItem("visitation", "true");
+            }
+        }catch(error){
+            console.log(error);
         }
     }
 }
