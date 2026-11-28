@@ -21,12 +21,23 @@ const volunteerSchema = mongoose.Schema({
     event: {type: String, required: true},
     date: {type: String, required: true},
     description: {type: String, required: true}
-})
+});
+
+const metricsScehma = mongoose.Schema({
+    totalVisits: Number
+});
+
+
 
 const contactModel = mongoose.model('new-contact', contactSchema, 'Contact_requests');
 
 const volunteerModel = mongoose.model('new-volunteer', volunteerSchema, 'Volunteers');
 
+const metricsModel = mongoose.model('metricsObject', metricsScehma, 'site-metrics');
+
+
+const initalMetrics = metricsModel({totalVisits: 0});
+initalMetrics.save();
 
 const add_new_volunteer = async(name, email, event, date, description) => {
     const newVolunteer = volunteerModel({name: name, email: email, event: event, date: date, description: description});

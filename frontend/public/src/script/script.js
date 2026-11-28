@@ -7,6 +7,11 @@ document.addEventListener("DOMContentLoaded", () => {
     header_donate_navigation();
     dismiss_notification_functionality();
     night_mode_functionality();
+
+
+
+    const offsetChildren = document.getElementsByClassName("offset-child");
+
 });
 
 
@@ -78,6 +83,7 @@ const check_visibility_range = function(sampleText, topViewRange, bottomViewRang
             }
         }
     };
+    //todo: access all the offset children and use the same logic to add/remove position class.
 }
 
 const header_donate_navigation = function(){
