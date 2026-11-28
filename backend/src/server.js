@@ -509,6 +509,17 @@ app.post('/volunteer-registration', async(req, res) => {
     return;
 });
 
+app.put('/increment-visits', (req, res) => {
+    const result = model.increment_visits();
+    if(!result){
+        console.error("increment-visits DBMS error");
+        res.sendStatus(500);
+        return;
+    } 
+    res.sendStatus(200);
+    return;
+});
+
 app.listen(PORT, () => {
     console.log("server listening on port", PORT);
 });

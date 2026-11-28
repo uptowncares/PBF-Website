@@ -68,9 +68,23 @@ const add_new_contact = async(name, email, subject, message) => {
     }
 }
 
+const increment_visits = async() => {
+    try{
+        metricsModel.findOneAndUpdate({
+            _id: '6b0b42572f57f3762e6040c1'
+        },
+        {$inc : {totalVisits : 1}},
+        {new : true});
+        return true;
+    }catch(error){
+        console.error(error);
+        return false;
+    }
+}
+
 db.once("open", () => {
     console.log("Connected to MongoDB Database");
 });
 
-module.exports = { add_new_contact, add_new_volunteer, remove_volunteer }
+module.exports = { add_new_contact, add_new_volunteer, remove_volunteer, increment_visits }
 

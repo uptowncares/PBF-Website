@@ -8,12 +8,20 @@ document.addEventListener("DOMContentLoaded", () => {
     dismiss_notification_functionality();
     night_mode_functionality();
 
-
-
-    const offsetChildren = document.getElementsByClassName("offset-child");
-
+    metrics();
 });
 
+
+const metrics = async() => {
+    if(!(sessionStorage.getItem("visitation"))){
+        const response = await fetch("https://pbf-website.onrender.com/increment-visits", {
+            method: "PUT"
+        });
+        if(response.status == 200){
+            sessionStorage.setItem("visitation", "true");
+        }
+    }
+}
 
 const night_mode_functionality = function(){
     //switch_UI_modes();
@@ -146,7 +154,6 @@ const toggle_hamburger = function(animation){
         animation.playSegments([0, 15], true);
     }
 }
-
 
 const dismiss_notification_functionality = function(){
     const button = document.getElementById('notification-confirmation');
