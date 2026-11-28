@@ -70,9 +70,7 @@ const add_new_contact = async(name, email, subject, message) => {
 
 const increment_visits = async() => {
     try{
-        metricsModel.findOneAndUpdate({
-            _id: '6b0b42572f57f3762e6040c1'
-        },
+        metricsModel.findOneAndUpdate({},
         {$inc : {totalVisits : 1}},
         {returnDocument : 'after'});
         return true;
