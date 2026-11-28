@@ -74,7 +74,7 @@ const increment_visits = async() => {
             _id: '6b0b42572f57f3762e6040c1'
         },
         {$inc : {totalVisits : 1}},
-        {new : true});
+        {returnDocument : 'after'});
         return true;
     }catch(error){
         console.error(error);
