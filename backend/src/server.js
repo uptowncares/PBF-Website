@@ -14,7 +14,7 @@ console.log(utils.addressInstructions['serve-a-soul']);
 app.use(express.json());
 app.use(cors({
     origin : "https://peggybeatricefoundation.org",
-    methods : ["POST", "OPTIONS"],
+    methods : ["POST", "OPTIONS", "PUT"],
     allowedHeaders : ["Content-Type"]
 }));
 
