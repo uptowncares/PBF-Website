@@ -1,20 +1,20 @@
 <!DOCTYPE html>
     <html lang="en">
         <head>
+            <meta charset="utf-8">
             <title>Home - Peggy Beatrice Foundation</title>
-            <link rel="preload" as="image" href="/media/web/photo-nov-20-2-17-34-am-1.jpg">
+            <link rel="preload" as="image" href="/media/web/m/photo-nov-20-2-17-34-am-1.jpg" media="(max-width: 900px)" fetchpriority="high">
             <!-- PBF-PLUS:fonts:START -->
-<link rel="preconnect" href="https://fonts.googleapis.com">
-            <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
             <link rel="preload" as="font" type="font/woff2" crossorigin href="https://fonts.gstatic.com/s/zain/v4/syk8-y9lm7soMNXNkACV9tI.woff2">
             <link rel="preload" as="font" type="font/woff2" crossorigin href="https://fonts.gstatic.com/s/zain/v4/sykz-y9lm7soOFbqhS23-_jHrlU.woff2">
             <link rel="preload" as="font" type="font/woff2" crossorigin href="https://fonts.gstatic.com/s/zain/v4/sykz-y9lm7soOHLrhS23-_jHrlU.woff2">
-            <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zain:ital,wght@0,200;0,300;0,400;0,700;0,800;0,900;1,300;1,400&family=Major+Mono+Display&display=swap">
+            <link rel="stylesheet" href="/style/fonts.css">
 <!-- PBF-PLUS:fonts:END -->
             <link rel="stylesheet" href="./style/main.css">
             <script src="./script/script.js" defer></script>
             <script src="./script/home_script.js" defer></script>
-            <script src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.12.2/lottie.min.js" defer></script>
+            <script src="/script/menu-icon.js" defer></script>
             <meta name="viewport" content="width=device-width, initial-scale=1">
             <link rel="apple-touch-icon" sizes="180x180" href="./favicon/apple-touch-icon.png">
             <link rel="icon" type="image/png" sizes="32x32" href="./favicon/favicon-32x32.png">
@@ -72,7 +72,7 @@
             </header>
             <div id="desktop-slideshow" class="content-parent">
                 <div id="hero-show" role="img" aria-label="Photos of Peggy Beatrice Foundation volunteers serving meals on Skid Row and across downtown Los Angeles">
-                    <div class="hero-image show-hero-image" style="background-image:url('/media/web/photo-nov-20-2-17-34-am-1.jpg')" data-cap="The Peggy Beatrice Foundation team in purple aprons"></div>
+                    <div class="hero-image show-hero-image hero-first" data-cap="The Peggy Beatrice Foundation team in purple aprons"></div>
                     <div class="hero-image" data-bg="/media/web/skid-row-2015-serving.jpg" data-cap="Serve-A-Soul on Skid Row"></div>
                     <div class="hero-image" data-bg="/media/web/serving-line-family.jpg" data-cap="Every age in line on Skid Row"></div>
                     <div class="hero-image" data-bg="/media/web/towne-ave-skid-row.jpg" data-cap="Towne Avenue, Skid Row, Los Angeles"></div>
@@ -133,7 +133,7 @@
                         </div>
                         <div class="program-action-bar program-action-bar-right">
                             <div class="program-action">
-                                <a href="/programs#serve-a-soul">Learn More</a>
+                                <a href="/programs#serve-a-soul">Explore Serve-A-Soul</a>
                             </div>
                         </div>
                     </div>
@@ -149,19 +149,19 @@
                         </div>
                         <div class="program-action-bar program-action-bar-left">
                             <div class="program-action">
-                                <a href="/programs#creative-wonderland">Learn More</a>
+                                <a href="/programs#creative-wonderland">Explore A Creative Wonderland</a>
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
             <!-- PBF-PLUS:home:START -->
-<section class="pbf-section pbf-reveal" aria-labelledby="named-h">
+<section class="pbf-section pbf-reveal pbf-now" aria-labelledby="named-h">
   <div class="pbf-feature flip">
     <div class="pbf-frame" style="aspect-ratio:auto;background:none;box-shadow:none;overflow:visible">
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:center">
-        <img src="/media/heritage/grandma-peggy-restored-sm.jpg" alt="Grandma Peggy with three of her young grandsons" loading="lazy" data-tilt style="border-radius:24px;box-shadow:var(--pbf-glow);transform:rotate(-2deg)">
-        <img src="/media/heritage/grandma-bea-restored-sm.jpg" alt="Grandma Bea, center, smiling with two young women of the family" loading="lazy" data-tilt style="border-radius:24px;box-shadow:var(--pbf-glow);transform:rotate(2deg) translateY(18px)">
+        <img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" data-lazy-src="/media/heritage/grandma-peggy-restored-sm.jpg" alt="Grandma Peggy with three of her young grandsons" loading="lazy" data-tilt style="border-radius:24px;box-shadow:var(--pbf-glow);transform:rotate(-2deg)">
+        <img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" data-lazy-src="/media/heritage/grandma-bea-restored-sm.jpg" alt="Grandma Bea, center, smiling with two young women of the family" loading="lazy" data-tilt style="border-radius:24px;box-shadow:var(--pbf-glow);transform:rotate(2deg) translateY(18px)">
       </div>
     </div>
     <div class="pbf-copy">
@@ -173,10 +173,10 @@
   </div>
 </section>
 
-<section class="pbf-section pbf-reveal" aria-labelledby="hwh-h">
+<section class="pbf-section pbf-reveal pbf-now" aria-labelledby="hwh-h">
   <div class="pbf-feature">
     <div class="pbf-frame">
-      <video id="hwh-video" data-ambient data-lazyplay muted loop playsinline preload="none" poster="/media/video/hydrate-with-heart.jpg" aria-label="Hydrate With Heart film">
+      <video id="hwh-video" data-ambient data-lazyplay muted loop playsinline preload="none" data-poster="/media/video/hydrate-with-heart.jpg" aria-label="Hydrate With Heart film">
         <source src="/media/video/hydrate-with-heart.mp4" type="video/mp4">
       </video>
       <button class="pbf-sound" type="button" data-sound="hwh-video">Sound on</button>
@@ -199,7 +199,7 @@
 </section>
 
 <section class="pbf-section" aria-labelledby="range-h">
-  <div class="pbf-head pbf-reveal">
+  <div class="pbf-head pbf-reveal pbf-now">
     <span class="pbf-kicker">The faces of the foundation</span>
     <h2 class="pbf-title" id="range-h">Every age. Every neighborhood. <em>Every season.</em></h2>
     <p class="pbf-lead">Grandmothers and toddlers, students and athletes, neighbors and volunteers from every background. Since 2013, this is who shows up.</p>
@@ -242,7 +242,7 @@
 
 <section class="pbf-section pbf-reveal" aria-labelledby="watch-h">
   <div class="pbf-feature flip">
-    <div class="pbf-frame"><img src="/media/web/photo-nov-20-2-17-34-am-1.jpg" alt="The Peggy Beatrice Foundation volunteer team standing together in purple aprons" loading="lazy"></div>
+    <div class="pbf-frame"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" data-lazy-src="/media/web/photo-nov-20-2-17-34-am-1.jpg" data-lazy-srcset="/media/web/photo-nov-20-2-17-34-am-1-sm.jpg 640w, /media/web/photo-nov-20-2-17-34-am-1-md.jpg 900w, /media/web/photo-nov-20-2-17-34-am-1.jpg 1600w" sizes="(max-width: 820px) 92vw, 560px" alt="The Peggy Beatrice Foundation volunteer team standing together in purple aprons" loading="lazy"></div>
     <div class="pbf-copy">
       <span class="pbf-kicker">Photo and video archive</span>
       <h2 id="watch-h">See the journey.</h2>

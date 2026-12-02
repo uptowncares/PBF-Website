@@ -46,8 +46,8 @@
   function motionSwitch() {
     const b = document.createElement("button");
     b.type = "button"; b.className = "pbf-motion";
-    const label = () => { b.textContent = calm ? "Motion: calm" : "Motion: full"; b.setAttribute("aria-pressed", String(calm)); };
-    b.setAttribute("aria-label", "Calm motion. Turns animations and moving video off.");
+    const label = () => { b.textContent = calm ? "Motion: calm" : "Motion: full"; b.setAttribute("aria-pressed", String(calm)); b.setAttribute("aria-label", (calm ? "Motion: calm" : "Motion: full") + ". Switches animations and moving video " + (calm ? "back on" : "off") + "."); };
+    
     label();
     b.addEventListener("click", () => {
       calm = !calm; label();

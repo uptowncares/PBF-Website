@@ -12,7 +12,7 @@
   };
   const money = (n) => "$" + Math.round(n).toLocaleString("en-US");
 
-  document.addEventListener("DOMContentLoaded", () => { fastReveal(); lazyBg(); lazyPlay(); heroShow(); stage(); doors(); chain(); breathe(); pour(); hydrate(); quiz(); builder(); give(); });
+  document.addEventListener("DOMContentLoaded", () => { fastReveal(); lazyBg(); lazyImg(); lazyPlay(); heroShow(); stage(); doors(); chain(); breathe(); pour(); hydrate(); quiz(); builder(); give(); });
 
   /* ---------- Speed: lift the loading curtain early, load photos as they come near, play films only when seen ---------- */
   function fastReveal() {
@@ -20,11 +20,18 @@
     setTimeout(() => { pl.classList.add("page-loaded"); const im = pl.firstElementChild; if (im) im.classList.add("page-loaded-image"); }, 150);
   }
   function lazyBg() {
-    const els = $$("[data-bg]:not(.hero-image)"); if (!els.length) return;
-    const show = (el) => { el.style.backgroundImage = `url('${el.dataset.bg}')`; el.removeAttribute("data-bg"); };
+    const els = $$("[data-bg]:not(.hero-image), video[data-poster]"); if (!els.length) return;
+    const show = (el) => { if (el.tagName === "VIDEO") { el.poster = el.dataset.poster; delete el.dataset.poster; return; } el.style.backgroundImage = `url('${el.dataset.bg}')`; delete el.dataset.bg; };
     if (!("IntersectionObserver" in window)) { els.forEach(show); return; }
     const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { show(e.target); io.unobserve(e.target); } }), { rootMargin: "600px 0px" });
     els.forEach((el) => io.observe(el));
+  }
+  function lazyImg() {
+    const imgs = $$("img[data-lazy-src]"); if (!imgs.length) return;
+    const show = (im) => { if (im.dataset.lazySrcset) { im.srcset = im.dataset.lazySrcset; delete im.dataset.lazySrcset; } im.src = im.dataset.lazySrc; delete im.dataset.lazySrc; };
+    if (!("IntersectionObserver" in window)) { imgs.forEach(show); return; }
+    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { show(e.target); io.unobserve(e.target); } }), { rootMargin: "500px 0px" });
+    imgs.forEach((im) => io.observe(im));
   }
   function lazyPlay() {
     const vids = $$("video[data-lazyplay]"); if (!vids.length || !("IntersectionObserver" in window)) return;
@@ -41,14 +48,15 @@
   function heroShow() {
     const box = $("#hero-show"); if (!box) return;
     const slides = $$(".hero-image", box), cap = $(".hero-cap", box); let at = 0;
-    const load = (el) => { if (el && el.dataset.bg) { el.style.backgroundImage = `url('${el.dataset.bg}')`; delete el.dataset.bg; } };
+    const small = matchMedia("(max-width: 900px)").matches;
+    const load = (el) => { if (el && el.dataset.bg) { const u = small ? el.dataset.bg.replace("/media/web/", "/media/web/m/") : el.dataset.bg; el.style.backgroundImage = `url('${u}')`; delete el.dataset.bg; } };
     const go = () => {
       if (document.hidden || calm() || reduce) return;
       const next = (at + 1) % slides.length; load(slides[(next + 1) % slides.length]);
       slides[at].classList.remove("show-hero-image"); slides[next].classList.add("show-hero-image"); at = next;
       if (cap) { cap.style.opacity = 0; setTimeout(() => { cap.textContent = slides[at].dataset.cap || ""; cap.style.opacity = 1; }, 500); }
     };
-    addEventListener("load", () => load(slides[1]));
+    addEventListener("load", () => setTimeout(() => load(slides[1]), 2500));
     setInterval(go, 6000);
   }
 

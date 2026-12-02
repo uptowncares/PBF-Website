@@ -5,18 +5,17 @@
             <meta name="viewport" content="width=device-width, initial-scale=1">
             <title>Donate - Peggy Beatrice Foundation</title>
             <!-- PBF-PLUS:fonts:START -->
-<link rel="preconnect" href="https://fonts.googleapis.com">
-            <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
             <link rel="preload" as="font" type="font/woff2" crossorigin href="https://fonts.gstatic.com/s/zain/v4/syk8-y9lm7soMNXNkACV9tI.woff2">
             <link rel="preload" as="font" type="font/woff2" crossorigin href="https://fonts.gstatic.com/s/zain/v4/sykz-y9lm7soOFbqhS23-_jHrlU.woff2">
             <link rel="preload" as="font" type="font/woff2" crossorigin href="https://fonts.gstatic.com/s/zain/v4/sykz-y9lm7soOHLrhS23-_jHrlU.woff2">
-            <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zain:ital,wght@0,200;0,300;0,400;0,700;0,800;0,900;1,300;1,400&family=Major+Mono+Display&display=swap">
+            <link rel="stylesheet" href="/style/fonts.css">
 <!-- PBF-PLUS:fonts:END -->
             <link rel="stylesheet" href="./style/main.css">
             <link rel="stylesheet" href="./style/donate.css">
 
             <script src="./script/script.js" defer></script>
-            <script src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.12.2/lottie.min.js" defer></script>
+            <script src="/script/menu-icon.js" defer></script>
             <script async src="https://js.stripe.com/v3/buy-button.js"></script>
             
             <link rel="apple-touch-icon" sizes="180x180" href="/favicon/apple-touch-icon.png">
@@ -70,13 +69,13 @@
             </header>
 <!-- PBF-PLUS:give:START -->
 <section class="pbf-section" id="give" aria-labelledby="gv-h">
-  <div class="pbf-head pbf-reveal">
+  <div class="pbf-head pbf-reveal pbf-now">
     <span class="pbf-kicker">Choose your gift</span>
     <h2 class="pbf-title" id="gv-h">See what your gift <em>does.</em></h2>
     <p class="pbf-lead">Every gift keeps Grandma Peggy and Grandma Bea's door open. Pick an amount to see its impact, then give securely through Stripe. The Peggy Beatrice Foundation is a 501(c)(3) nonprofit.</p>
   </div>
   <div class="lg-give">
-    <div class="pbf-reveal">
+    <div class="pbf-reveal pbf-now">
       <div class="lg-amounts" role="group" aria-label="Gift amount">
         <button type="button" aria-pressed="false" data-label="$50" data-href="https://buy.stripe.com/9B65kCeTGbX5dXB4136kg04" data-title="$50 keeps the water flowing." data-text="Hydration and hot food for neighbors at a Tuesday Serve-A-Soul, served with dignity and an encouraging word.">$50<small>Water and a meal</small></button>
         <button type="button" aria-pressed="true" data-label="$75" data-href="https://donate.stripe.com/aFa5kC5j68KT8Dh1SV6kg03" data-title="$75 fills one family's Thanksgiving table." data-text="One Thanksgiving Love Basket with more than 30 pounds of food for a family in need. On the next page, set your amount to $75.">$75<small>One Love Basket</small></button>
@@ -86,7 +85,7 @@
         <button type="button" aria-pressed="false" data-label="your gift" data-href="https://donate.stripe.com/aFa5kC5j68KT8Dh1SV6kg03" data-title="Every amount matters." data-text="Choose any amount on the next page. Your gift supports the program where the need is greatest that week.">Other<small>Any amount</small></button>
       </div>
     </div>
-    <div class="lg-impact pbf-reveal">
+    <div class="lg-impact pbf-reveal pbf-now">
       <div>
         <span class="pbf-kicker" style="color:var(--cyanish)">Your impact</span>
         <h3 data-gift-title></h3>

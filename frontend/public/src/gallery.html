@@ -5,17 +5,16 @@
             <meta name="viewport" content="width=device-width, initial-scale=1">
             <title>Gallery - Peggy Beatrice Foundation</title>
             <!-- PBF-PLUS:fonts:START -->
-<link rel="preconnect" href="https://fonts.googleapis.com">
-            <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
             <link rel="preload" as="font" type="font/woff2" crossorigin href="https://fonts.gstatic.com/s/zain/v4/syk8-y9lm7soMNXNkACV9tI.woff2">
             <link rel="preload" as="font" type="font/woff2" crossorigin href="https://fonts.gstatic.com/s/zain/v4/sykz-y9lm7soOFbqhS23-_jHrlU.woff2">
             <link rel="preload" as="font" type="font/woff2" crossorigin href="https://fonts.gstatic.com/s/zain/v4/sykz-y9lm7soOHLrhS23-_jHrlU.woff2">
-            <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zain:ital,wght@0,200;0,300;0,400;0,700;0,800;0,900;1,300;1,400&family=Major+Mono+Display&display=swap">
+            <link rel="stylesheet" href="/style/fonts.css">
 <!-- PBF-PLUS:fonts:END -->
             <link rel="stylesheet" href="./style/main.css">
             <script src="./script/script.js" defer></script>
             <script src="./script/gallery_script.js" defer></script>
-            <script src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.12.2/lottie.min.js" defer></script>
+            <script src="/script/menu-icon.js" defer></script>
             <link rel="apple-touch-icon" sizes="180x180" href="/favicon/apple-touch-icon.png">
             <link rel="icon" type="image/png" sizes="32x32" href="/favicon/favicon-32x32.png">
             <link rel="icon" type="image/png" sizes="16x16" href="/favicon/favicon-16x16.png">
@@ -69,7 +68,7 @@
             </header>
 <!-- PBF-PLUS:body:START -->
 <section class="pbf-section" aria-labelledby="ga-h" style="margin-top:4vh">
-  <div class="pbf-head pbf-reveal">
+  <div class="pbf-head pbf-reveal pbf-now">
     <span class="pbf-kicker">Photo and video archive</span>
     <h1 class="pbf-title" id="ga-h" style="opacity:1;transform:none;border:0">The journey, <em>in pictures.</em></h1>
     <p class="pbf-lead">Real volunteers, real families, real days of service. Choose a program to filter, and select any photo to see it full size.</p>
@@ -157,17 +156,17 @@
 </section>
 
 <section class="pbf-section" id="videos" aria-labelledby="ga-v">
-  <div class="pbf-head pbf-reveal">
+  <div class="pbf-head pbf-reveal pbf-now">
     <span class="pbf-kicker">Video gallery</span>
     <h2 class="pbf-title" id="ga-v">Watch the work.</h2>
   </div>
   <div class="pbf-videos">
-    <article class="pbf-video pbf-reveal"><video controls playsinline preload="none" poster="/media/video/hwh-alkaline-water-film.jpg"><source src="/media/video/hwh-alkaline-water-film.mp4" type="video/mp4"></video><div><h3>Clean, crisp water</h3><p>A Hydrate With Heart serve day on Skid Row.</p></div></article>
-    <article class="pbf-video pbf-reveal"><video controls playsinline preload="none" poster="/media/video/ktla-heroes-at-home.jpg"><source src="/media/video/ktla-heroes-at-home.mp4" type="video/mp4"></video><div><h3>KTLA 5: Heroes at Home</h3><p>"The Love of Grandmothers," our Skid Row service on KTLA 5, 2017. Courtesy of KTLA 5.</p></div></article>
-    <article class="pbf-video pbf-reveal"><video controls playsinline preload="none" poster="/media/video/program-reel.jpg"><source src="/media/video/program-reel.mp4" type="video/mp4"></video><div><h3>Our programs in 40 seconds</h3><p>Skid Row, backpacks, beauty days and dancing in the street.</p></div></article>
-    <article class="pbf-video pbf-reveal"><video controls playsinline preload="none" poster="/media/video/la-care-backpacks.jpg"><source src="/media/video/la-care-backpacks.mp4" type="video/mp4"></video><div><h3>Backpacks with LA Care</h3><p>Students pick out new backpacks and supplies.</p></div></article>
-    <article class="pbf-video pbf-reveal"><video controls playsinline preload="none" poster="/media/video/hydrate-with-heart.jpg"><source src="/media/video/hydrate-with-heart.mp4" type="video/mp4"></video><div><h3>Hydrate With Heart</h3><p>Our clean-water campaign film.</p></div></article>
-    <article class="pbf-video pbf-reveal"><video controls playsinline preload="none" poster="/media/video/agent-james.jpg"><source src="/media/video/agent-james-excerpt.mp4" type="video/mp4"></video><div><h3>Agent James</h3><p>Pilot excerpt.</p></div></article>
+    <article class="pbf-video pbf-reveal pbf-now"><video controls playsinline preload="none" data-poster="/media/video/hwh-alkaline-water-film.jpg"><source src="/media/video/hwh-alkaline-water-film.mp4" type="video/mp4"></video><div><h3>Clean, crisp water</h3><p>A Hydrate With Heart serve day on Skid Row.</p></div></article>
+    <article class="pbf-video pbf-reveal"><video controls playsinline preload="none" data-poster="/media/video/ktla-heroes-at-home.jpg"><source src="/media/video/ktla-heroes-at-home.mp4" type="video/mp4"></video><div><h3>KTLA 5: Heroes at Home</h3><p>"The Love of Grandmothers," our Skid Row service on KTLA 5, 2017. Courtesy of KTLA 5.</p></div></article>
+    <article class="pbf-video pbf-reveal"><video controls playsinline preload="none" data-poster="/media/video/program-reel.jpg"><source src="/media/video/program-reel.mp4" type="video/mp4"></video><div><h3>Our programs in 40 seconds</h3><p>Skid Row, backpacks, beauty days and dancing in the street.</p></div></article>
+    <article class="pbf-video pbf-reveal"><video controls playsinline preload="none" data-poster="/media/video/la-care-backpacks.jpg"><source src="/media/video/la-care-backpacks.mp4" type="video/mp4"></video><div><h3>Backpacks with LA Care</h3><p>Students pick out new backpacks and supplies.</p></div></article>
+    <article class="pbf-video pbf-reveal"><video controls playsinline preload="none" data-poster="/media/video/hydrate-with-heart.jpg"><source src="/media/video/hydrate-with-heart.mp4" type="video/mp4"></video><div><h3>Hydrate With Heart</h3><p>Our clean-water campaign film.</p></div></article>
+    <article class="pbf-video pbf-reveal"><video controls playsinline preload="none" data-poster="/media/video/agent-james.jpg"><source src="/media/video/agent-james-excerpt.mp4" type="video/mp4"></video><div><h3>Agent James</h3><p>Pilot excerpt.</p></div></article>
   </div>
   <p class="pbf-lead pbf-reveal" style="text-align:center;margin-top:28px">More stories from Serve-A-Soul, Christmas Joy and our journey are on <a href="https://www.instagram.com/peggybeatricefoundation/" target="_blank" rel="noopener" style="text-decoration:underline">Instagram<span class="pbf-sr"> (opens in a new tab)</span></a>.</p>
 </section>

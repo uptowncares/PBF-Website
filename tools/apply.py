@@ -120,12 +120,11 @@ def finish(s, key):
         '<meta name="twitter:card" content="summary_large_image">', f'<link rel="canonical" href="{SITE}{path}">'] + ([LD] if key == "index" else []))
     s = put(s, "og", og, "</head>")
     # ---- audit fixes (accessibility, performance, SEO), safe to run repeatedly ----
-    FONTS = """<link rel="preconnect" href="https://fonts.googleapis.com">
-            <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    FONTS = """<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
             <link rel="preload" as="font" type="font/woff2" crossorigin href="https://fonts.gstatic.com/s/zain/v4/syk8-y9lm7soMNXNkACV9tI.woff2">
             <link rel="preload" as="font" type="font/woff2" crossorigin href="https://fonts.gstatic.com/s/zain/v4/sykz-y9lm7soOFbqhS23-_jHrlU.woff2">
             <link rel="preload" as="font" type="font/woff2" crossorigin href="https://fonts.gstatic.com/s/zain/v4/sykz-y9lm7soOHLrhS23-_jHrlU.woff2">
-            <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zain:ital,wght@0,200;0,300;0,400;0,700;0,800;0,900;1,300;1,400&family=Major+Mono+Display&display=swap">"""
+            <link rel="stylesheet" href="/style/fonts.css">"""
     if "PBF-PLUS:fonts:START" in s:
         s = put(s, "fonts", FONTS, "")
     else:
@@ -134,6 +133,10 @@ def finish(s, key):
         if i >= 0: s = s[:i] + mark("fonts", FONTS) + "\n            " + s[i:]
     if 'name="viewport"' not in s:
         s = s.replace("<head>", '<head>\n            <meta charset="utf-8">\n            <meta name="viewport" content="width=device-width, initial-scale=1">', 1)
+    s = re.sub(r'<script src="https://cdnjs\.cloudflare\.com/ajax/libs/lottie-web/[^"]+"(?: defer)?></script>', '<script src="/script/menu-icon.js" defer></script>', s)
+    if '<meta charset' not in s[:1200]:
+        s = s.replace("<head>", '<head>\n            <meta charset="utf-8">', 1)
+    s = s.replace('<a href="/programs#serve-a-soul">Learn More</a>', '<a href="/programs#serve-a-soul">Explore Serve-A-Soul</a>').replace('<a href="/programs#creative-wonderland">Learn More</a>', '<a href="/programs#creative-wonderland">Explore A Creative Wonderland</a>')
     for js in ("script.js", "home_script.js", "gallery_script.js", "about_script.js", "contact_script.js", "volunteer_script.js", "more-info_script.js", "lottie.min.js"):
         s = re.sub(r'<script src="([^"]*' + re.escape(js) + r')"></script>', r'<script src="\1" defer></script>', s)
     for net, label in (("instagram.com", "Instagram"), ("facebook.com", "Facebook"), ("x.com", "X")):
@@ -151,9 +154,30 @@ def finish(s, key):
         head, tail = s[:first + 3], s[first + 3:]
         tail = re.sub(r'<h1(?![^>]*aria-level)', '<h1 role="heading" aria-level="2"', tail)
         s = head + tail
+    # images marked lazy wait until they are near the screen (lazyImg in legacy.js)
+    def _lz(m):
+        tag = m.group(0)
+        if "data-lazy-src" in tag or "pbf-lightbox" in tag:
+            return tag
+        tag = re.sub(r' src="([^"]+)"', r' src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" data-lazy-src="\1"', tag, count=1)
+        tag = tag.replace(' srcset="', ' data-lazy-srcset="')
+        return tag
+    s = re.sub(r'<img [^>]*loading="lazy"[^>]*>', _lz, s)
+    # video cover images load as you scroll too
+    s = re.sub(r'(<video(?![^>]*data-poster)[^>]*?) poster="([^"]+)"', r'\1 data-poster="\2"', s)
     # photos below the fold load as you scroll (see lazyBg in legacy.js)
     s = re.sub(r'(class="(?:pbf-media|lg-mo|pbf-tile|pbf-thumb)[^"]*"[^>]*?)style="background-image:url\(\'([^\']+)\'\)"', r'\1data-bg="\2"', s)
     s = re.sub(r'style="background-image:url\(\'([^\']+)\'\)"((?:\s+[a-z-]+="[^"]*")*\s*class="(?:pbf-media|lg-mo|pbf-tile|pbf-thumb))', r'data-bg="\1"\2', s)
+    # the first screen of every page shows at once (no fade-in wait)
+    body = s.find("</header>")
+    if body > 0:
+        head, rest = s[:body], s[body:]
+        n = [0]
+        def first(m):
+            n[0] += 1
+            return m.group(0) if n[0] > 3 or "pbf-now" in m.group(0) else m.group(0).replace("pbf-reveal", "pbf-reveal pbf-now", 1)
+        rest = re.sub(r'class="[^"]*\bpbf-reveal\b[^"]*"', first, rest)
+        s = head + rest
     s = s.replace('class="menu-icons">', 'class="menu-icons" alt="">')
     s = re.sub(r'(<img src="\.\./icons/icons8-[^"]+" class="menu-icons" alt="")>', r'\1 width="100" height="100">', s)
     s = s.replace('href="/favicon-16x16.png"', 'href="/favicon/favicon-16x16.png"')
