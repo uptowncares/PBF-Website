@@ -10,7 +10,7 @@ SEC = ROOT / "tools/sections"
 PAGES = ["index", "about", "programs", "gallery", "contact", "donate", "volunteer", "more-info"]
 DESC = {
     "index": "The Peggy Beatrice Foundation restores communities one family at a time through Serve-A-Soul, Hydrate With Heart, A Creative Wonderland and seasonal outreach in Los Angeles since 2013.",
-    "about": "The mission, vision and founder of the Peggy Beatrice Foundation.",
+    "about": "The mission, vision, founder and Board of Directors of the Peggy Beatrice Foundation.",
     "programs": "Serve-A-Soul, Hydrate With Heart, A Creative Wonderland, Backpack To School, Thanksgiving Love Baskets, Christmas Joy and Evening of Elegance.",
     "gallery": "Photos and videos from the Peggy Beatrice Foundation's journey since 2013.",
     "contact": "Contact the Peggy Beatrice Foundation.",
@@ -21,6 +21,7 @@ DESC = {
     "legacy": "Meet Grandma Peggy and Grandma Bea, the two Washington, D.C. grandmothers whose open doors inspired the Peggy Beatrice Foundation.",
     "learn": "Free, interactive healthy-family lessons from the Peggy Beatrice Foundation: healthy lungs, knowing your pour, daily water and the jazz-era Washington our grandmothers knew.",
     "partners": "Grant and sponsorship partnerships with the Peggy Beatrice Foundation: documented outcomes, program funding targets, theory of change and our grant packet.",
+    "hydrate-with-heart": "Hydrate With Heart: clean, branded hydration stations that fuel wellness, spark conversation and fund the Peggy Beatrice Foundation's mission. Every drop creates opportunity.",
     "get-involved": "Volunteer, sponsor, donate supplies, host a hydration station or join the Peggy Beatrice Foundation social media team.",
 }
 
@@ -41,6 +42,12 @@ MENU = """<div class="floating-container content-parent">
                     <a href="/legacy">
                         <img src="../icons/icons8-caring-100.png" class="menu-icons" alt="">
                         Our Story
+                    </a>
+                </div>
+                <div class="floating-container content-parent">
+                    <a href="/hydrate-with-heart">
+                        <img src="../icons/icons8-caring-100.png" class="menu-icons" alt="">
+                        Hydrate With Heart
                     </a>
                 </div>
                 <div class="floating-container content-parent">
@@ -75,6 +82,12 @@ FOOT = """<div class="content-parent">
                 </div>
                 <div class="content-parent">
                     <a href="/partners">Funders and Partners</a>
+                </div>
+                <div class="content-parent">
+                    <a href="/hydrate-with-heart">Hydrate With Heart</a>
+                </div>
+                <div class="content-parent">
+                    <a href="/about#board">Board of Directors</a>
                 </div>"""
 HEAD = '<link rel="stylesheet" href="/style/plus.css">\n            <link rel="stylesheet" href="/style/legacy.css">\n            <script src="/script/plus.js" defer></script>\n            <script src="/script/legacy.js" defer></script>'
 
@@ -92,7 +105,7 @@ def chrome(s, key):
     return s
 
 SITE = "https://peggybeatricefoundation.org"
-OG_IMG = {"legacy": "/media/heritage/grandma-bea-restored-web.jpg", "learn": "/media/heritage/grandma-peggy-restored-web.jpg"}
+OG_IMG = {"hydrate-with-heart": "/media/web/hydration-stations.jpg", "about": "/media/board/pierre-johnson.jpg", "legacy": "/media/heritage/grandma-bea-restored-web.jpg", "learn": "/media/heritage/grandma-peggy-restored-web.jpg"}
 LD = """<script type="application/ld+json">{"@context":"https://schema.org","@type":"NGO","name":"Peggy Beatrice Foundation","url":"https://peggybeatricefoundation.org","logo":"https://peggybeatricefoundation.org/media/PBF%20Vector.png","foundingDate":"2013-03-29","description":"A Los Angeles 501(c)(3) restoring communities one family at a time through Serve-A-Soul, Hydrate With Heart, Backpack To School, A Creative Wonderland and holiday giving, in honor of the founder's grandmothers Peggy and Beatrice.","telephone":"+1-818-795-7139","email":"info@peggybeatricefoundation.org","areaServed":"Los Angeles, California","nonprofitStatus":"Nonprofit501c3","sameAs":["https://www.instagram.com/peggybeatricefoundation/","https://www.facebook.com/peggybeatricefoundation","https://x.com/peggybeatrice"]}</script>"""
 
 def finish(s, key):
@@ -140,6 +153,8 @@ def main():
                 s = s[:start] + "\n" + mark("body", sections["gallery"]) + "\n            " + s[stop:]
             else:
                 s = put(s, "body", sections["gallery"], "")
+        elif k == "about":
+            s = put(s, "board", sections["board"], '<a title="contact us" id="quick-action"')
         elif k == "donate":
             if "PBF-PLUS:give:START" in s:
                 s = put(s, "give", sections["give"], "")
@@ -152,12 +167,13 @@ def main():
     shell = (SRC / "gallery.html").read_text()
     for key, title, loader in (("impact", "Our Impact", "rgba(44, 6, 79, 1)"), ("get-involved", "Get Involved", "rgba(231, 22, 197, 1)"),
                                ("legacy", "Our Grandmothers, Peggy and Beatrice", "rgba(20, 2, 42, 1)"), ("learn", "Learn with Peggy and Bea", "rgba(79, 43, 255, 1)"),
-                               ("partners", "Funders and Partners", "rgba(44, 6, 79, 1)")):
-        s = page_from(shell, key, title, sections[key], loader)
+                               ("partners", "Funders and Partners", "rgba(44, 6, 79, 1)"),
+                               ("hydrate-with-heart", "Hydrate With Heart", "rgba(13, 204, 255, 1)")):
+        s = page_from(shell, key, title, sections["hydrate" if key == "hydrate-with-heart" else key], loader)
         s = re.sub(r'<meta name="description" content="[^"]*">', f'<meta name="description" content="{DESC[key]}">', s)
         s = re.sub(r'<!-- PBF-PLUS:og:START -->.*?<!-- PBF-PLUS:og:END -->\n?', "", s, flags=re.S)
         (SRC / f"{key}.html").write_text(finish(s, key))
-    print("applied to", len(PAGES) + 5, "pages")
+    print("applied to", len(PAGES) + 6, "pages")
 
 if __name__ == "__main__":
     main()

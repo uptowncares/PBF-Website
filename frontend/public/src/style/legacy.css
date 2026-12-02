@@ -282,3 +282,30 @@ input[type=range]{min-width:0!important}
 .lg-mosaic:not(.lg-mosaic-4){grid-auto-flow:dense}
 .lg-mosaic:not(.lg-mosaic-4) .lg-mo:nth-child(11){grid-column:span 2}
 @media (max-width: 760px){ .lg-mosaic:not(.lg-mosaic-4) .lg-mo:nth-child(n){grid-column:auto;grid-row:auto} .lg-mosaic:not(.lg-mosaic-4) .lg-mo:nth-child(1){grid-column:span 2;grid-row:span 2} }
+/* Board of Directors */
+.lg-board-label{text-align:center;margin:34px 0 18px;font:800 15px "Zain",Arial,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--magenta);border:0}
+.lg-board{display:grid;gap:26px;justify-content:center}
+.lg-board-lead{grid-template-columns:repeat(2, minmax(0, 340px))}
+.lg-board-round{grid-template-columns:repeat(5, minmax(0, 190px))}
+.lg-member{margin:0;text-align:center}
+.lg-member img{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;object-position:50% 25%;border-radius:30px;box-shadow:0 30px 70px -36px rgba(44,6,79,.6);background:#fff}
+.lg-board-round .lg-member img{border-radius:50%;box-shadow:0 0 0 5px #fff, 0 20px 50px -26px rgba(44,6,79,.6)}
+.lg-member figcaption{margin-top:14px;color:var(--pbf-ink)}
+.lg-member b{display:block;font:900 22px/1.15 "Zain",Arial,sans-serif}
+.lg-board-lead .lg-member b{font-size:28px}
+.lg-member span{display:block;margin-top:4px;font-size:16px;font-weight:700;color:var(--blueish)}
+.lg-committees{margin-top:34px;border-radius:28px;padding:clamp(22px, 4vw, 38px);background:rgba(255,255,255,.08);border:1.5px solid rgba(255,255,255,.22);color:#fff}
+.lg-committees h3{margin:0 0 14px;font:900 28px "Zain",Arial,sans-serif;color:#fff;border:0}
+.lg-committees ul{list-style:none;margin:0;padding:0;display:grid;gap:12px;grid-template-columns:repeat(auto-fit, minmax(min(250px, 100%), 1fr))}
+.lg-committees li{font-size:17px;line-height:1.4}
+.lg-committees li b{display:block;font-size:19px;color:var(--cyanish)}
+.lg-values{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 0}
+.lg-values span{padding:8px 16px;border-radius:999px;background:rgba(255,255,255,.12);font-weight:800;font-size:15px;letter-spacing:.06em}
+@media (max-width: 900px){ .lg-board-round{grid-template-columns:repeat(3, minmax(0, 1fr))} }
+@media (max-width: 560px){ .lg-board-lead{grid-template-columns:1fr 1fr} .lg-board-round{grid-template-columns:1fr 1fr} .lg-member b{font-size:19px} .lg-board-lead .lg-member b{font-size:21px} }
+/* Hydrate With Heart */
+.lg-script{font:italic 700 clamp(24px, 2.6vw, 34px)/1.1 Georgia,"Times New Roman",serif;color:var(--blueish);margin:0 0 16px}
+.lg-doors-light{grid-template-columns:repeat(auto-fit, minmax(min(210px, 100%), 1fr))}
+.lg-win{border-radius:24px;padding:24px 22px;background:#fff;box-shadow:var(--pbf-glow);color:var(--pbf-ink)}
+.lg-win b{display:block;font:900 23px/1.1 "Zain",Arial,sans-serif;margin-bottom:8px;background:var(--pbf-grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lg-win span{font-size:17px;line-height:1.45}
