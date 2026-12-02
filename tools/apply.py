@@ -19,7 +19,7 @@ DESC = {
     "more-info": "More information about the Peggy Beatrice Foundation.",
     "impact": "Our impact since 2013: the journey, the programs and what comes next.",
     "legacy": "Meet Grandma Peggy and Grandma Bea, the two Washington, D.C. grandmothers whose open doors inspired the Peggy Beatrice Foundation.",
-    "learn": "Interactive lessons in memory of Peggy and Beatrice: breathe free, know your pour, drink your water and the jazz-era Washington they knew.",
+    "learn": "Free, interactive healthy-family lessons from the Peggy Beatrice Foundation: healthy lungs, knowing your pour, daily water and the jazz-era Washington our grandmothers knew.",
     "partners": "Grant and sponsorship partnerships with the Peggy Beatrice Foundation: documented outcomes, program funding targets, theory of change and our grant packet.",
     "get-involved": "Volunteer, sponsor, donate supplies, host a hydration station or join the Peggy Beatrice Foundation social media team.",
 }
