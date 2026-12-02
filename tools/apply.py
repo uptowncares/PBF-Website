@@ -221,10 +221,10 @@ def main():
             s = put(s, "board", sections["board"], '<a title="contact us" id="quick-action"')
         elif k == "donate":
             if "PBF-PLUS:give:START" in s:
-                s = put(s, "give", sections["give"], "")
+                s = put(s, "give", sections["give"] + "\n" + sections["chain"].replace('id="link-arms"', 'id="link-arms-give"').replace('id="chain-h"', 'id="chain-h2"').replace('aria-labelledby="chain-h"', 'aria-labelledby="chain-h2"').replace('id="chain-t"', 'id="chain-t2"').replace('aria-labelledby="chain-t"', 'aria-labelledby="chain-t2"'), "")
             else:
                 at = s.find("</header>") + len("</header>")
-                s = s[:at] + "\n" + mark("give", sections["give"]) + "\n" + s[at:]
+                s = s[:at] + "\n" + mark("give", sections["give"] + "\n" + sections["chain"].replace('id="link-arms"', 'id="link-arms-give"')) + "\n" + s[at:]
         elif k == "volunteer":
             s = s.replace("Los Angleles", "Los Angeles").replace("MM/DD/YYY)", "MM/DD/YYYY)")
         (SRC / f"{k}.html").write_text(finish(s, k))
@@ -233,7 +233,7 @@ def main():
                                ("legacy", "Grandma Peggy and Grandma Bea", "rgba(20, 2, 42, 1)"), ("learn", "Learn with Grandma Peggy and Grandma Bea", "rgba(79, 43, 255, 1)"),
                                ("partners", "Funders and Partners", "rgba(44, 6, 79, 1)"),
                                ("hydrate-with-heart", "Hydrate With Heart", "rgba(13, 204, 255, 1)")):
-        s = page_from(shell, key, title, sections["hydrate" if key == "hydrate-with-heart" else key], loader)
+        s = page_from(shell, key, title, sections["hydrate" if key == "hydrate-with-heart" else key].replace("<!-- CHAIN -->", sections["chain"]), loader)
         s = re.sub(r'<meta name="description" content="[^"]*">', f'<meta name="description" content="{DESC[key]}">', s)
         s = re.sub(r'<!-- PBF-PLUS:og:START -->.*?<!-- PBF-PLUS:og:END -->\n?', "", s, flags=re.S)
         (SRC / f"{key}.html").write_text(finish(s, key))

@@ -505,3 +505,22 @@ img[data-lazy-src]{background:rgba(140,118,252,.12)}
 .hos-ring{top:56%}
 @media (max-width: 900px){ .hos-heart{width:170px;top:42%} .hos-ring{top:58%} }
 .lg-board-label{color:#a1108a}
+
+/* ==== Link Arms fundraiser chain ==== */
+.lg-chain-art{max-width:980px;margin:0 auto}
+.lg-chain text{font:900 22px "Zain",Arial,sans-serif;fill:#a1108a;text-anchor:middle;opacity:0;transition:opacity .4s}
+.lg-chain .p.on text{opacity:1}
+.lg-chain .gm{transition:transform 2.2s cubic-bezier(.45,0,.2,1)}
+.lg-chain.done .gm{transform:translate(530px,-150px)}
+.lg-chain .gm circle,.lg-chain .gm rect{fill:var(--lg-gold, #f3c969)}
+.lg-flag line{stroke:#2c064f;stroke-width:4}
+.lg-flag path{fill:#a1108a;transition:transform .6s}
+.lg-chain.done .lg-flag path{fill:#f3c969}
+.lg-chain-count{font:900 clamp(20px, 2.2vw, 26px)/1.3 "Zain",Arial,sans-serif;color:#2c064f;text-align:center;margin:14px auto 0;max-width:760px}
+.lg-chain-note{text-align:center;font-size:15px;color:#2c064f;opacity:.85;margin:10px 0 0}
+.lg-chain-progress{max-width:560px;margin:18px auto 0;text-align:center;color:#2c064f;font-weight:800}
+.lg-meter-light{background:rgba(44,6,79,.12)}
+.lg-chain [data-chain-add]:disabled{opacity:.55;cursor:default;transform:none}
+.pbf-calm .lg-chain .gm,.pbf-calm .lg-chain text{transition:none}
+@media (prefers-reduced-motion: reduce){ .lg-chain .gm,.lg-chain text{transition:none} }
+.lg-chain .arm{transition:opacity .5s, stroke .5s}.lg-chain.done line.arm:last-child{opacity:0!important}

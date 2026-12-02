@@ -166,20 +166,32 @@
 
   /* ---------- Human chain: link arms one person at a time ---------- */
   function chain() {
-    const box = $(".lg-chain"); if (!box) return;
-    const people = $$(".p:not(.gm)", box), arms = $$(".arm", box), btn = $("[data-chain-add]", box), reset = $("[data-chain-reset]", box), out = $(".lg-chain-count", box);
-    let n = 0;
-    const paint = () => {
-      people.forEach((p, i) => p.classList.toggle("on", i < n));
-      arms.forEach((a, i) => a.classList.toggle("on", i < n));
-      if (n === 0) out.textContent = "Grandma at the foot of the hill. Nobody linked yet.";
-      else if (n < people.length) out.textContent = `${n} of ${people.length} linked. Keep going.`;
-      else out.textContent = "Everyone is linked. Together, we pulled her up the hill.";
-      btn.disabled = n >= people.length;
-    };
-    btn.addEventListener("click", () => { n = Math.min(people.length, n + 1); paint(); });
-    reset.addEventListener("click", () => { n = 0; paint(); btn.focus(); });
-    paint();
+    $$(".lg-chain").forEach((box) => {
+      const people = $$(".p:not(.gm)", box).reverse(), arms = $$(".arm", box).reverse();
+      const add = $("[data-chain-add]", box), reset = $("[data-chain-reset]", box), give = $("[data-chain-give]", box), out = $(".lg-chain-count", box);
+      const per = +box.dataset.link || 50, max = people.length;
+      const ONE = "https://buy.stripe.com/9B65kCeTGbX5dXB4136kg04", ANY = "https://donate.stripe.com/aFa5kC5j68KT8Dh1SV6kg03";
+      // season progress shows only when the team has set real numbers on the section
+      const goal = +box.dataset.goalLinks, linked = +box.dataset.linked, prog = $(".lg-chain-progress", box);
+      if (goal > 0 && box.dataset.linked !== "") { prog.hidden = false; $("[data-linked-n]", prog).textContent = linked.toLocaleString(); $("[data-goal-n]", prog).textContent = goal.toLocaleString(); $(".lg-meter i", prog).style.width = Math.min(100, linked / goal * 100) + "%"; }
+      let n = 0;
+      const paint = () => {
+        // links fill from the top of the hill down toward Grandma
+        people.slice().reverse().forEach((p, i) => p.classList.toggle("on", i < n));
+        arms.slice().reverse().forEach((a, i) => a.classList.toggle("on", i < n));
+        box.classList.toggle("done", n >= max);
+        const amt = n * per;
+        if (n === 0) out.textContent = "Grandma is at the foot of the hill. Add the first link.";
+        else if (n < max) out.textContent = `${n} link${n > 1 ? "s" : ""}, $${amt}: water and a hot meal for ${n} neighbor${n > 1 ? "s" : ""}. ${max - n} more to reach Grandma.`;
+        else out.textContent = `The chain is complete: $${amt}, ${n} neighbors fed, and Grandma is at the top of the hill.`;
+        add.disabled = n >= max;
+        give.href = n <= 1 ? ONE : ANY;
+        give.firstChild.textContent = n ? `Give $${amt} and link arms` : "Give and link arms";
+      };
+      add.addEventListener("click", () => { n = Math.min(max, n + 1); paint(); });
+      reset.addEventListener("click", () => { n = 0; paint(); add.focus(); });
+      paint();
+    });
   }
 
   /* ---------- Lesson 1: Breathe (WHO timeline after quitting) ---------- */
