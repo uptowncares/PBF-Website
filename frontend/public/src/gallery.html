@@ -10,7 +10,12 @@
             <link rel="icon" type="image/png" sizes="32x32" href="/favicon/favicon-32x32.png">
             <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
             <link rel="manifest" href="/favicon/site.webmanifest">
-        </head>
+        <!-- PBF-PLUS:head:START -->
+<link rel="stylesheet" href="/style/plus.css">
+            <script src="/script/plus.js" defer></script>
+            <meta name="description" content="Photos and videos from the Peggy Beatrice Foundation's journey since 2013.">
+<!-- PBF-PLUS:head:END -->
+</head>
         <body>
             <header>
                 <div id="logo-container" class="content-parent">
@@ -40,37 +45,63 @@
                     </div>                    
                 </div>
             </header>
-            <div class="content-parent column-parent">
-                <h1>Gallery</h1>
-            </div>
-            <div class="content-parent unrestricted-column column-parent" id="gallery">
-                <div class="offset-child left-offset-child">
-                    <div class="offset-content-grandchild right-offset-grandchild content-parent column-parent">
-                        <h2>'Backpack To School' charity softball game</h2>
-                        <div class="program-media media stacked-media"></div>
-                        <div class="program-media media stacked-media"></div>
-                        <div class="program-media media stacked-media"></div>
-                        <div class="program-media media stacked-media"></div>
-                    </div>
-                </div>
-                <div class="offset-child right-offset-child">
-                    <div class="offset-content-grandchild left-offset-grandchild content-parent column-parent">
-                        <h2>Serve - A - Soul</h2>
-                        <div class="program-media media stacked-media"></div>
-                        <div class="program-media media stacked-media"></div>
-                        <div class="program-media media stacked-media"></div>
-                    </div>
-                </div>
-                <div class="offset-child left-offset-child">
-                    <div class="offset-content-grandchild right-offset-grandchild content-parent column-parent">
-                        <h2>'Backpack To School' charity softball game</h2>                        
-                        <div class="program-media media stacked-media"></div>
-                        <div class="program-media media stacked-media"></div>
-                        <div class="program-media media stacked-media"></div>
-                        <div class="program-media media stacked-media"></div>
-                    </div>
-                </div>
-            </div>
+<!-- PBF-PLUS:body:START -->
+<section class="pbf-section" aria-labelledby="ga-h" style="margin-top:4vh">
+  <div class="pbf-head pbf-reveal">
+    <span class="pbf-kicker">Photo and video archive</span>
+    <h2 class="pbf-title" id="ga-h">The journey, <em>in pictures.</em></h2>
+    <p class="pbf-lead">Real volunteers, real families, real days of service. Choose a program to filter, and select any photo to see it full size.</p>
+  </div>
+  <div class="pbf-chips" role="group" aria-label="Filter the gallery">
+    <button class="pbf-chip" type="button" data-filter="all" aria-pressed="true">All</button>
+    <button class="pbf-chip" type="button" data-filter="serve" aria-pressed="false">Serve-A-Soul</button>
+    <button class="pbf-chip" type="button" data-filter="backpack" aria-pressed="false">Backpack To School</button>
+    <button class="pbf-chip" type="button" data-filter="schools" aria-pressed="false">Schools and families</button>
+    <button class="pbf-chip" type="button" data-filter="creative" aria-pressed="false">A Creative Wonderland</button>
+    <button class="pbf-chip" type="button" data-filter="video" aria-pressed="false">Videos</button>
+  </div>
+  <p id="pbf-archive-status" class="pbf-sr" role="status"></p>
+  <div class="pbf-archive">
+    <button class="pbf-tile" type="button" data-tags="serve" data-full="/media/web/gallery-feeding-2.jpg" data-alt="Volunteers in purple aprons serve hot food at a sidewalk table on Skid Row" style="background-image:url('/media/web/gallery-feeding-2-sm.jpg')"><span>Serve-A-Soul on Skid Row</span></button>
+    <button class="pbf-tile" type="button" data-tags="serve" data-full="/media/web/gallery-feeding-1.jpg" data-alt="A volunteer passes a hot meal across the serving table" style="background-image:url('/media/web/gallery-feeding-1-sm.jpg')"><span>A hot meal, handed with care</span></button>
+    <button class="pbf-tile" type="button" data-tags="serve" data-full="/media/web/tuesday-feeding.jpg" data-alt="Volunteers in masks and aprons serve meals to a line of neighbors" style="background-image:url('/media/web/tuesday-feeding-sm.jpg')"><span>Tuesday feeding</span></button>
+    <button class="pbf-tile" type="button" data-tags="serve" data-full="/media/web/gallery-feeding-3.jpg" data-alt="A young volunteer stands behind a table of meals, water and clothing" style="background-image:url('/media/web/gallery-feeding-3-sm.jpg')"><span>Meals, water and clothing</span></button>
+    <button class="pbf-tile" type="button" data-tags="serve schools" data-full="/media/web/welcome-2.jpg" data-alt="Two young volunteers in purple Peggy Beatrice Foundation aprons" style="background-image:url('/media/web/welcome-2-sm.jpg')"><span>Our youngest volunteers</span></button>
+    <button class="pbf-tile" type="button" data-tags="schools" data-full="/media/web/serve-a-soul.jpg" data-alt="Volunteers hand food and supplies to children at a school while a camera films" style="background-image:url('/media/web/serve-a-soul-sm.jpg')"><span>Food and supplies at school</span></button>
+    <button class="pbf-tile" type="button" data-tags="schools" data-full="/media/web/photo-nov-20-2-17-34-am-1.jpg" data-alt="The volunteer team stands together in purple aprons outside a school" style="background-image:url('/media/web/photo-nov-20-2-17-34-am-1-sm.jpg')"><span>The team</span></button>
+    <button class="pbf-tile" type="button" data-tags="backpack" data-full="/media/web/a-creative-wonderland.jpg" data-alt="Friends of the foundation smiling together at the Backpack To School game" style="background-image:url('/media/web/a-creative-wonderland-sm.jpg')"><span>Friends of the foundation</span></button>
+    <button class="pbf-tile" type="button" data-tags="backpack" data-full="/media/web/gallery-community-1.jpg" data-alt="Players and volunteers in orange and purple cheer together on the field" style="background-image:url('/media/web/gallery-community-1-sm.jpg')"><span>Backpack To School game day</span></button>
+    <button class="pbf-tile" type="button" data-tags="backpack" data-full="/media/web/gallery-community-4.jpg" data-alt="Three guests smile in front of the Peggy Beatrice Foundation step and repeat" style="background-image:url('/media/web/gallery-community-4-sm.jpg')"><span>On the purple carpet</span></button>
+    <button class="pbf-tile" type="button" data-tags="backpack" data-full="/media/web/gallery-community-3.jpg" data-alt="Friends of the foundation pose with a freebeat bike prize" style="background-image:url('/media/web/gallery-community-3-sm.jpg')"><span>Prizes from our partners</span></button>
+    <button class="pbf-tile" type="button" data-tags="backpack" data-full="/media/web/gallery-baseball-1.jpg" data-alt="A player in a purple foundation shirt waves from the infield" style="background-image:url('/media/web/gallery-baseball-1-sm.jpg')"><span>Play ball</span></button>
+    <button class="pbf-tile" type="button" data-tags="backpack" data-full="/media/web/gallery-baseball-2.jpg" data-alt="The announcer calls the game into a microphone by the fence" style="background-image:url('/media/web/gallery-baseball-2-sm.jpg')"><span>Calling the game</span></button>
+    <button class="pbf-tile" type="button" data-tags="backpack" data-full="/media/web/gallery-baseball-4.jpg" data-alt="A batter in orange waits for the pitch" style="background-image:url('/media/web/gallery-baseball-4-sm.jpg')"><span>Up to bat</span></button>
+    <button class="pbf-tile" type="button" data-tags="backpack" data-full="/media/web/gallery-baseball-3.jpg" data-alt="A player in purple stands by the sponsor banner" style="background-image:url('/media/web/gallery-baseball-3-sm.jpg')"><span>Thanks to our sponsors</span></button>
+    <button class="pbf-tile" type="button" data-tags="creative" data-full="/media/web/encouragment.jpg" data-alt="A professional makeup artist works with a young girl" style="background-image:url('/media/web/encouragment-sm.jpg')"><span>A Creative Wonderland</span></button>
+  </div>
+</section>
+
+<section class="pbf-section" id="videos" aria-labelledby="ga-v">
+  <div class="pbf-head pbf-reveal">
+    <span class="pbf-kicker">Video gallery</span>
+    <h2 class="pbf-title" id="ga-v">Watch the work.</h2>
+  </div>
+  <div class="pbf-videos">
+    <article class="pbf-video pbf-reveal"><video controls playsinline preload="none" poster="/media/video/hydrate-with-heart.jpg"><source src="/media/video/hydrate-with-heart.mp4" type="video/mp4"></video><div><h3>Hydrate With Heart</h3><p>Our clean-water campaign film.</p></div></article>
+    <article class="pbf-video pbf-reveal"><video controls playsinline preload="none" poster="/media/video/agent-james.jpg"><source src="/media/video/agent-james-excerpt.mp4" type="video/mp4"></video><div><h3>Agent James</h3><p>Pilot excerpt.</p></div></article>
+  </div>
+  <p class="pbf-lead pbf-reveal" style="text-align:center;margin-top:28px">More stories from Serve-A-Soul, Christmas Joy and our journey are on <a href="https://www.instagram.com/peggybeatricefoundation/" target="_blank" rel="noopener" style="text-decoration:underline">Instagram<span class="pbf-sr"> (opens in a new tab)</span></a>.</p>
+</section>
+
+<figure class="pbf-lightbox" hidden role="dialog" aria-modal="true" aria-label="Photo viewer">
+  <img src="" alt="">
+  <figcaption></figcaption>
+  <button class="pbf-lb-close" type="button" aria-label="Close photo viewer">&times;</button>
+  <button class="pbf-lb-prev" type="button" aria-label="Previous photo">&lsaquo;</button>
+  <button class="pbf-lb-next" type="button" aria-label="Next photo">&rsaquo;</button>
+</figure>
+
+<!-- PBF-PLUS:body:END -->
             <a title="contact us" id="quick-action" class="icon" href="./contact"></a>
             <footer class="content-parent column-parent">
                 <div class="content-parent">
@@ -88,7 +119,15 @@
                 <div class="content-parent">
                     <a href="./donate">Donate</a>
                 </div>
+                <!-- PBF-PLUS:foot:START -->
+<div class="content-parent">
+                    <a href="/impact">Our Impact</a>
+                </div>
                 <div class="content-parent">
+                    <a href="/get-involved">Get Involved</a>
+                </div>
+<!-- PBF-PLUS:foot:END -->
+<div class="content-parent">
                     <h4>Contact Info</h4>
                 </div>
                 <div class="content-parent">
@@ -142,7 +181,21 @@
                         <img src="../icons/icons8-construction-worker-100.png" class="menu-icons">
                         Programs
                     </a>
-                </div>  
+                </div>
+                <!-- PBF-PLUS:menu:START -->
+<div class="floating-container content-parent">
+                    <a href="/impact">
+                        <img src="../icons/icons8-caring-100.png" class="menu-icons" alt="">
+                        Our Impact
+                    </a>
+                </div>
+                <div class="floating-container content-parent">
+                    <a href="/get-involved">
+                        <img src="../icons/icons8-social-100.png" class="menu-icons" alt="">
+                        Get Involved
+                    </a>
+                </div>
+<!-- PBF-PLUS:menu:END -->  
                 <div class="floating-container content-parent">
                     <a href="/donate">
                         <img src="../icons/icons8-donate-100.png" class="menu-icons">
