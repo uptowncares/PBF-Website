@@ -1,5 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Zain:ital,wght@0,200;0,300;0,400;0,700;0,800;0,900;1,300;1,400&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Major+Mono+Display&display=swap');
 
 :root{
     --border: rgba(255, 0, 0, 0);
@@ -234,15 +232,15 @@ header{
 }
 
 #hero-slideshow > div:nth-child(1){
-    background-image: url('../../media/gallery-community-4.jpg');
+    background-image: url('/media/web/gallery-community-4.jpg');
 }
 
 #hero-slideshow > div:nth-child(2){
-    background-image: url('../../media/gallery-community-4.jpg');
+    background-image: url('/media/web/gallery-community-4.jpg');
 }
 
 #hero-slideshow > div:nth-child(3){
-    background-image: url('../../media/Photo\ Nov\ 20\,\ 2\ 17\ 34\ AM\ \(1\).jpg');
+    background-image: url('/media/web/photo-nov-20-2-17-34-am-1.jpg');
 }
 
 .show-hero-image{
@@ -1207,20 +1205,20 @@ button:active{
     background-size: cover;
     background-repeat: no-repeat;
     background-position: center;
-    background-image: url('../../media/Photo\ Nov\ 20\,\ 2\ 17\ 34\ AM\ \(1\).jpg');
+    background-image: url('/media/web/photo-nov-20-2-17-34-am-1.jpg');
 }
 
 
 #programs > div:nth-child(1) > div:first-child > div:first-child{
-    background-image: url('../../media/gallery-feeding-1.jpg');
+    background-image: url('/media/web/gallery-feeding-1.jpg');
 }
 
 #programs > div:nth-child(2) > div:first-child > div:first-child{
-    background-image: url('../../media/encouragment.jpg');
+    background-image: url('/media/web/encouragment.jpg');
 }
 
 #welcome > div > div:first-child{
-    background-image: url('../../media/welcome-2.jpg');
+    background-image: url('/media/web/welcome-2.jpg');
 }
 
 
@@ -1242,15 +1240,15 @@ button:active{
 
 
 #tuesday-feeding-image{
-    background-image: url('../../media/tuesday-feeding.JPG');
+    background-image: url('/media/web/tuesday-feeding.jpg');
 }
 
 #encouragment-image{
-    background-image: url('../../media/serve-a-soul.jpg');
+    background-image: url('/media/web/serve-a-soul.jpg');
 }
 
 #creative-wonderland-image{
-    background-image: url('../../media/encouragment.jpg');
+    background-image: url('/media/web/encouragment.jpg');
 }
 
 
@@ -1372,7 +1370,7 @@ button:active{
     background-repeat: no-repeat;
     background-size: contain;
     background-position: center;
-    background-image: url('../../media/Pierre\ image\ circle.png');
+    background-image: url('/media/web/pierre-circle.png');
 }
 
 #about-founder div{
@@ -1397,43 +1395,43 @@ button:active{
 }
 
 #gallery > div:nth-child(1) > div:first-child > div:nth-child(2){
-    background-image: url('../../media/gallery-baseball-1.jpg');
+    background-image: url('/media/web/gallery-baseball-1.jpg');
 
 }
 #gallery > div:nth-child(1) > div:first-child > div:nth-child(3){
-    background-image: url('../../media/gallery-baseball-2.jpg');
+    background-image: url('/media/web/gallery-baseball-2.jpg');
 
 }
 #gallery > div:nth-child(1) > div:first-child > div:nth-child(4){
-    background-image: url('../../media/gallery-baseball-3.jpg');
+    background-image: url('/media/web/gallery-baseball-3.jpg');
     
 }
 #gallery > div:nth-child(1) > div:first-child > div:nth-child(5){
-    background-image: url('../../media/gallery-baseball-4.jpg');
+    background-image: url('/media/web/gallery-baseball-4.jpg');
     
 }
 
 #gallery > div:nth-child(2) > div:first-child > div:nth-child(2){
-    background-image: url('../../media/gallery-feeding-1.jpg');
+    background-image: url('/media/web/gallery-feeding-1.jpg');
 }
 #gallery > div:nth-child(2) > div:first-child > div:nth-child(3){
-    background-image: url('../../media/gallery-feeding-2.jpg');
+    background-image: url('/media/web/gallery-feeding-2.jpg');
 }
 #gallery > div:nth-child(2) > div:first-child > div:nth-child(4){
-    background-image: url('../../media/gallery-feeding-3.jpg');
+    background-image: url('/media/web/gallery-feeding-3.jpg');
 }
 
 #gallery > div:nth-child(3) > div:first-child > div:nth-child(2){
-    background-image: url('../../media/gallery-community-4.jpg');
+    background-image: url('/media/web/gallery-community-4.jpg');
 }
 #gallery > div:nth-child(3) > div:first-child > div:nth-child(3){
-    background-image: url('../../media/gallery-community-2.jpg');
+    background-image: url('/media/web/gallery-community-2.jpg');
 }
 #gallery > div:nth-child(3) > div:first-child > div:nth-child(4){
-    background-image: url('../../media/a-creative-wonderland.jpg');
+    background-image: url('/media/web/a-creative-wonderland.jpg');
 }
 #gallery > div:nth-child(3) > div:first-child > div:nth-child(5){
-    background-image: url('../../media/gallery-community-4.jpg');
+    background-image: url('/media/web/gallery-community-4.jpg');
 }
 
 .event{

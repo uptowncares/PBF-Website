@@ -2,10 +2,19 @@
     <html lang="en">
         <head>
             <title>Home - Peggy Beatrice Foundation</title>
+            <link rel="preload" as="image" href="/media/web/photo-nov-20-2-17-34-am-1.jpg">
+            <!-- PBF-PLUS:fonts:START -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+            <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+            <link rel="preload" as="font" type="font/woff2" crossorigin href="https://fonts.gstatic.com/s/zain/v4/syk8-y9lm7soMNXNkACV9tI.woff2">
+            <link rel="preload" as="font" type="font/woff2" crossorigin href="https://fonts.gstatic.com/s/zain/v4/sykz-y9lm7soOFbqhS23-_jHrlU.woff2">
+            <link rel="preload" as="font" type="font/woff2" crossorigin href="https://fonts.gstatic.com/s/zain/v4/sykz-y9lm7soOHLrhS23-_jHrlU.woff2">
+            <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zain:ital,wght@0,200;0,300;0,400;0,700;0,800;0,900;1,300;1,400&family=Major+Mono+Display&display=swap">
+<!-- PBF-PLUS:fonts:END -->
             <link rel="stylesheet" href="./style/main.css">
-            <script src="./script/script.js"></script>
-            <script src="./script/home_script.js"></script>
-            <script src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.12.2/lottie.min.js"></script>
+            <script src="./script/script.js" defer></script>
+            <script src="./script/home_script.js" defer></script>
+            <script src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.12.2/lottie.min.js" defer></script>
             <meta name="viewport" content="width=device-width, initial-scale=1">
             <link rel="apple-touch-icon" sizes="180x180" href="./favicon/apple-touch-icon.png">
             <link rel="icon" type="image/png" sizes="32x32" href="./favicon/favicon-32x32.png">
@@ -16,24 +25,24 @@
             <link rel="stylesheet" href="/style/legacy.css">
             <script src="/script/plus.js" defer></script>
             <script src="/script/legacy.js" defer></script>
-            <meta name="description" content="The Peggy Beatrice Foundation restores communities one family at a time through Serve-A-Soul, Hydrate With Heart, A Creative Wonderland and seasonal outreach in Los Angeles since 2013.">
+            <meta name="description" content="Restoring Los Angeles communities one family at a time since 2013: 350,000+ meals through Serve-A-Soul, Hydrate With Heart, backpacks and holiday giving.">
 <!-- PBF-PLUS:head:END -->
 <!-- PBF-PLUS:og:START -->
 <meta property="og:type" content="website">
             <meta property="og:site_name" content="Peggy Beatrice Foundation">
             <meta property="og:title" content="Home - Peggy Beatrice Foundation">
-            <meta property="og:description" content="The Peggy Beatrice Foundation restores communities one family at a time through Serve-A-Soul, Hydrate With Heart, A Creative Wonderland and seasonal outreach in Los Angeles since 2013.">
+            <meta property="og:description" content="Restoring Los Angeles communities one family at a time since 2013: 350,000+ meals through Serve-A-Soul, Hydrate With Heart, backpacks and holiday giving.">
             <meta property="og:url" content="https://peggybeatricefoundation.org/">
             <meta property="og:image" content="https://peggybeatricefoundation.org/media/web/team-portrait.jpg">
             <meta name="twitter:card" content="summary_large_image">
             <link rel="canonical" href="https://peggybeatricefoundation.org/">
-            <script type="application/ld+json">{"@context":"https://schema.org","@type":"NGO","name":"Peggy Beatrice Foundation","url":"https://peggybeatricefoundation.org","logo":"https://peggybeatricefoundation.org/media/PBF%20Vector.png","foundingDate":"2013-03-29","description":"A Los Angeles 501(c)(3) restoring communities one family at a time through Serve-A-Soul, Hydrate With Heart, Backpack To School, A Creative Wonderland and holiday giving, in honor of the founder's grandmothers Peggy and Beatrice.","telephone":"+1-818-795-7139","email":"info@peggybeatricefoundation.org","areaServed":"Los Angeles, California","nonprofitStatus":"Nonprofit501c3","sameAs":["https://www.instagram.com/peggybeatricefoundation/","https://www.facebook.com/peggybeatricefoundation","https://x.com/peggybeatrice"]}</script>
+            <script type="application/ld+json">{"@context":"https://schema.org","@type":"NGO","name":"Peggy Beatrice Foundation","url":"https://peggybeatricefoundation.org","logo":"https://peggybeatricefoundation.org/media/PBF%20Vector.png","foundingDate":"2013-03-29","description":"A Los Angeles 501(c)(3) restoring communities one family at a time through Serve-A-Soul, Hydrate With Heart, Backpack To School, A Creative Wonderland and holiday giving, in honor of the founder's grandmothers, Grandma Peggy and Grandma Bea.","telephone":"+1-818-795-7139","email":"info@peggybeatricefoundation.org","areaServed":"Los Angeles, California","nonprofitStatus":"Nonprofit501c3","sameAs":["https://www.instagram.com/peggybeatricefoundation/","https://www.facebook.com/peggybeatricefoundation","https://x.com/peggybeatrice"]}</script>
 <!-- PBF-PLUS:og:END -->
 </head>
         <body>
             <header>
                 <div id="logo-container" class="content-parent">
-                    <a href="/">
+                    <a href="/" aria-label="Peggy Beatrice Foundation home">
                         <div id="logo-image">
                         </div>
                     </a>
@@ -57,15 +66,23 @@
                     <div id="night-mode">
                     </div>
                     <div id="menu-container">
-                        <button title="toggle navigation" id="menu-button"></button>
+                        <button title="toggle navigation" id="menu-button" aria-label="Open the menu"></button>
                     </div>                    
                 </div>
             </header>
             <div id="desktop-slideshow" class="content-parent">
-                <div id="hero-slideshow">
-                    <div class="hero-image show-hero-image"></div>
-                    <div class="hero-image"></div>
-                    <div class="hero-image"></div>
+                <div id="hero-show" role="img" aria-label="Photos of Peggy Beatrice Foundation volunteers serving meals on Skid Row and across downtown Los Angeles">
+                    <div class="hero-image show-hero-image" style="background-image:url('/media/web/photo-nov-20-2-17-34-am-1.jpg')" data-cap="The Peggy Beatrice Foundation team in purple aprons"></div>
+                    <div class="hero-image" data-bg="/media/web/skid-row-2015-serving.jpg" data-cap="Serve-A-Soul on Skid Row"></div>
+                    <div class="hero-image" data-bg="/media/web/serving-line-family.jpg" data-cap="Every age in line on Skid Row"></div>
+                    <div class="hero-image" data-bg="/media/web/towne-ave-skid-row.jpg" data-cap="Towne Avenue, Skid Row, Los Angeles"></div>
+                    <div class="hero-image" data-bg="/media/web/packing-plates.jpg" data-cap="Packing every plate with care"></div>
+                    <div class="hero-image" data-bg="/media/web/gallery-feeding-2.jpg" data-cap="Tuesday meals on the sidewalk"></div>
+                    <div class="hero-image" data-bg="/media/web/skid-row-sidewalk.jpg" data-cap="Where we serve: downtown Los Angeles"></div>
+                    <div class="hero-image" data-bg="/media/web/hero-serve-day.jpg" data-cap="Supplies and meals, handed with care"></div>
+                    <div class="hero-image" data-bg="/media/web/water-and-a-smile.jpg" data-cap="Water and a smile"></div>
+                    <div class="hero-image" data-bg="/media/web/serving-table-hands.jpg" data-cap="Hands across the table"></div>
+                    <p class="hero-cap" aria-hidden="true">The Peggy Beatrice Foundation team in purple aprons</p>
                     <div id="slideshow-backdrop">
                         Welcome
                     </div>
@@ -96,7 +113,7 @@
                 </a>
             </div>
             <div class="content-parent column-parent">
-                <h1>Our Programs</h1>
+                <h1 role="heading" aria-level="2">Our Programs</h1>
                 <h2>Through the provision of support & tools necessary 
                     to promote a <strong>healthy family structure</strong>, 
                     the Peggy Beatrice Foundation brings <strong>hope</strong>  and 
@@ -149,7 +166,7 @@
     </div>
     <div class="pbf-copy">
       <span class="pbf-kicker">Named for two grandmothers</span>
-      <h2 id="named-h">Peggy &amp; Beatrice.</h2>
+      <h2 id="named-h">Grandma Peggy &amp; Grandma Bea.</h2>
       <p>Two grandmothers from Washington, D.C. who opened their hearts and homes to anyone in need: a hot meal, a prayer, an encouraging word. Their grandson started this foundation so their story would never be finished.</p>
       <div class="pbf-actions" style="justify-content:flex-start"><a class="pbf-btn pbf-btn-main" href="/legacy">Walk through their story</a><a class="pbf-btn pbf-btn-ghost" href="/learn">Try their lessons</a></div>
     </div>
@@ -159,7 +176,7 @@
 <section class="pbf-section pbf-reveal" aria-labelledby="hwh-h">
   <div class="pbf-feature">
     <div class="pbf-frame">
-      <video id="hwh-video" data-ambient autoplay muted loop playsinline preload="metadata" poster="/media/video/hydrate-with-heart.jpg" aria-label="Hydrate With Heart film">
+      <video id="hwh-video" data-ambient data-lazyplay muted loop playsinline preload="none" poster="/media/video/hydrate-with-heart.jpg" aria-label="Hydrate With Heart film">
         <source src="/media/video/hydrate-with-heart.mp4" type="video/mp4">
       </video>
       <button class="pbf-sound" type="button" data-sound="hwh-video">Sound on</button>
@@ -187,7 +204,7 @@
     <h2 class="pbf-title" id="range-h">Every age. Every neighborhood. <em>Every season.</em></h2>
     <p class="pbf-lead">Grandmothers and toddlers, students and athletes, neighbors and volunteers from every background. Since 2013, this is who shows up.</p>
   </div>
-  <div class="lg-mosaic pbf-reveal"><a class="lg-mo" href="/gallery" style="background-image:url('/media/web/three-generations-sm.jpg')" aria-label="A grandmother, mother and young daughter in pink shirts smiling together at an outreach day. Open the gallery"></a><a class="lg-mo" href="/gallery" style="background-image:url('/media/web/basketball-boys-sm.jpg')" aria-label="Two boys grinning and holding basketballs at a charity game. Open the gallery"></a><a class="lg-mo" href="/gallery" style="background-image:url('/media/web/prayer-embrace-sm.jpg')" aria-label="Two volunteers wrap a neighbor in an embrace and pray together. Open the gallery"></a><a class="lg-mo" href="/gallery" style="background-image:url('/media/web/makeup-artist-teen-sm.jpg')" aria-label="A makeup artist brushes color onto a smiling teenage girl. Open the gallery"></a><a class="lg-mo" href="/gallery" style="background-image:url('/media/web/thanksgiving-turkeys-sm.jpg')" aria-label="Rows of Thanksgiving turkeys lined up on tables, ready for families. Open the gallery"></a><a class="lg-mo" href="/gallery" style="background-image:url('/media/web/classroom-celebration-sm.jpg')" aria-label="A classroom of young students with their science projects and our volunteers. Open the gallery"></a><a class="lg-mo" href="/gallery" style="background-image:url('/media/web/amazon-volunteers-sm.jpg')" aria-label="Two Amazon volunteers in orange shirts cheering by the dugout. Open the gallery"></a><a class="lg-mo" href="/gallery" style="background-image:url('/media/web/founder-selfie-neighbor-sm.jpg')" aria-label="Black and white selfie of our founder cheek to cheek with an older neighbor, both smiling. Open the gallery"></a><a class="lg-mo" href="/gallery" style="background-image:url('/media/web/little-hands-water-sm.jpg')" aria-label="Black and white photo of children reaching for bottles of water at a serving table. Open the gallery"></a><a class="lg-mo" href="/gallery" style="background-image:url('/media/web/softball-team-photo-sm.jpg')" aria-label="Volunteers in orange and purple celebrating together on the softball field. Open the gallery"></a><a class="lg-mo" href="/gallery" style="background-image:url('/media/web/serving-line-family-sm.jpg')" aria-label="Volunteers serve hot meals to a line of neighbors that includes a young boy. Open the gallery"></a><a class="lg-mo" href="/gallery" style="background-image:url('/media/web/celebration-group-sm.jpg')" aria-label="Volunteers in purple raising their arms in celebration after a serve day. Open the gallery"></a></div>
+  <div class="lg-mosaic pbf-reveal"><a class="lg-mo" href="/gallery" data-bg="/media/web/three-generations-sm.jpg" aria-label="A grandmother, mother and young daughter in pink shirts smiling together at an outreach day. Open the gallery"></a><a class="lg-mo" href="/gallery" data-bg="/media/web/basketball-boys-sm.jpg" aria-label="Two boys grinning and holding basketballs at a charity game. Open the gallery"></a><a class="lg-mo" href="/gallery" data-bg="/media/web/prayer-embrace-sm.jpg" aria-label="Two volunteers wrap a neighbor in an embrace and pray together. Open the gallery"></a><a class="lg-mo" href="/gallery" data-bg="/media/web/makeup-artist-teen-sm.jpg" aria-label="A makeup artist brushes color onto a smiling teenage girl. Open the gallery"></a><a class="lg-mo" href="/gallery" data-bg="/media/web/thanksgiving-turkeys-sm.jpg" aria-label="Rows of Thanksgiving turkeys lined up on tables, ready for families. Open the gallery"></a><a class="lg-mo" href="/gallery" data-bg="/media/web/classroom-celebration-sm.jpg" aria-label="A classroom of young students with their science projects and our volunteers. Open the gallery"></a><a class="lg-mo" href="/gallery" data-bg="/media/web/amazon-volunteers-sm.jpg" aria-label="Two Amazon volunteers in orange shirts cheering by the dugout. Open the gallery"></a><a class="lg-mo" href="/gallery" data-bg="/media/web/founder-selfie-neighbor-sm.jpg" aria-label="Black and white selfie of our founder cheek to cheek with an older neighbor, both smiling. Open the gallery"></a><a class="lg-mo" href="/gallery" data-bg="/media/web/little-hands-water-sm.jpg" aria-label="Black and white photo of children reaching for bottles of water at a serving table. Open the gallery"></a><a class="lg-mo" href="/gallery" data-bg="/media/web/softball-team-photo-sm.jpg" aria-label="Volunteers in orange and purple celebrating together on the softball field. Open the gallery"></a><a class="lg-mo" href="/gallery" data-bg="/media/web/serving-line-family-sm.jpg" aria-label="Volunteers serve hot meals to a line of neighbors that includes a young boy. Open the gallery"></a><a class="lg-mo" href="/gallery" data-bg="/media/web/celebration-group-sm.jpg" aria-label="Volunteers in purple raising their arms in celebration after a serve day. Open the gallery"></a></div>
   <div class="pbf-actions pbf-reveal"><a class="pbf-btn pbf-btn-main" href="/gallery">See every photo</a><a class="pbf-btn pbf-btn-ghost" href="/volunteer">Join them</a></div>
 </section>
 
@@ -214,12 +231,12 @@
     <h2 class="pbf-title" id="ways-h">Programs with a <em>heartbeat.</em></h2>
   </div>
   <div class="pbf-grid">
-    <a class="pbf-card pbf-reveal" data-tilt href="/programs#serve-a-soul"><span class="pbf-tag">Weekly</span><div class="pbf-media" style="background-image:url('/media/web/gallery-feeding-2-sm.jpg')" role="img" aria-label="Volunteers in purple aprons serving hot food on a Skid Row sidewalk"></div><div class="pbf-body"><h3>Serve-A-Soul</h3><p>Tuesday meals, clothes, hygiene kits and encouragement on Skid Row.</p><span class="pbf-more">Serve with us &rarr;</span></div></a>
-    <a class="pbf-card pbf-reveal" data-tilt href="/hydrate-with-heart"><span class="pbf-tag">New</span><div class="pbf-media" style="background-image:url('/media/video/hydrate-with-heart.jpg')" role="img" aria-label="Hydrate With Heart campaign still"></div><div class="pbf-body"><h3>Hydrate With Heart</h3><p>Water, hydration stations and education for families, schools and events.</p><span class="pbf-more">Host a station &rarr;</span></div></a>
-    <a class="pbf-card pbf-reveal" data-tilt href="/programs#creative-wonderland"><div class="pbf-media" style="background-image:url('/media/web/encouragment-sm.jpg')" role="img" aria-label="A young girl getting her makeup done by a professional artist"></div><div class="pbf-body"><h3>A Creative Wonderland</h3><p>Arts, crafts and creative mentorship that help children imagine big.</p><span class="pbf-more">Mentor a child &rarr;</span></div></a>
-    <a class="pbf-card pbf-reveal" data-tilt href="/programs#backpack-to-school"><span class="pbf-tag">Back to school</span><div class="pbf-media" style="background-image:url('/media/web/gallery-community-1-sm.jpg')" role="img" aria-label="Volunteers in orange and purple shirts cheering together on a softball field"></div><div class="pbf-body"><h3>Backpack To School</h3><p>A charity softball game that sends kids back to class ready to learn.</p><span class="pbf-more">Sponsor a backpack &rarr;</span></div></a>
-    <a class="pbf-card pbf-reveal" data-tilt href="/programs#seasons-of-giving"><span class="pbf-tag">Holidays</span><div class="pbf-media" style="background-image:url('/media/web/serve-a-soul-sm.jpg')" role="img" aria-label="Volunteers handing out food and supplies to children at a school"></div><div class="pbf-body"><h3>Seasons of Giving</h3><p>Thanksgiving Love Baskets and Christmas Joy for families who need it most.</p><span class="pbf-more">Give a basket &rarr;</span></div></a>
-    <a class="pbf-card pbf-reveal" data-tilt href="/get-involved"><div class="pbf-media" style="background-image:url('/media/web/welcome-2-sm.jpg')" role="img" aria-label="Two young volunteers wearing purple Peggy Beatrice Foundation aprons"></div><div class="pbf-body"><h3>Get Involved</h3><p>Volunteer, sponsor, donate supplies or join our social media team.</p><span class="pbf-more">Find your place &rarr;</span></div></a>
+    <a class="pbf-card pbf-reveal" data-tilt href="/programs#serve-a-soul"><span class="pbf-tag">Weekly</span><div class="pbf-media" data-bg="/media/web/gallery-feeding-2-sm.jpg" role="img" aria-label="Volunteers in purple aprons serving hot food on a Skid Row sidewalk"></div><div class="pbf-body"><h3>Serve-A-Soul</h3><p>Tuesday meals, clothes, hygiene kits and encouragement on Skid Row.</p><span class="pbf-more">Serve with us &rarr;</span></div></a>
+    <a class="pbf-card pbf-reveal" data-tilt href="/hydrate-with-heart"><span class="pbf-tag">New</span><div class="pbf-media" data-bg="/media/video/hydrate-with-heart.jpg" role="img" aria-label="Hydrate With Heart campaign still"></div><div class="pbf-body"><h3>Hydrate With Heart</h3><p>Water, hydration stations and education for families, schools and events.</p><span class="pbf-more">Host a station &rarr;</span></div></a>
+    <a class="pbf-card pbf-reveal" data-tilt href="/programs#creative-wonderland"><div class="pbf-media" data-bg="/media/web/encouragment-sm.jpg" role="img" aria-label="A young girl getting her makeup done by a professional artist"></div><div class="pbf-body"><h3>A Creative Wonderland</h3><p>Arts, crafts and creative mentorship that help children imagine big.</p><span class="pbf-more">Mentor a child &rarr;</span></div></a>
+    <a class="pbf-card pbf-reveal" data-tilt href="/programs#backpack-to-school"><span class="pbf-tag">Back to school</span><div class="pbf-media" data-bg="/media/web/gallery-community-1-sm.jpg" role="img" aria-label="Volunteers in orange and purple shirts cheering together on a softball field"></div><div class="pbf-body"><h3>Backpack To School</h3><p>A charity softball game that sends kids back to class ready to learn.</p><span class="pbf-more">Sponsor a backpack &rarr;</span></div></a>
+    <a class="pbf-card pbf-reveal" data-tilt href="/programs#seasons-of-giving"><span class="pbf-tag">Holidays</span><div class="pbf-media" data-bg="/media/web/serve-a-soul-sm.jpg" role="img" aria-label="Volunteers handing out food and supplies to children at a school"></div><div class="pbf-body"><h3>Seasons of Giving</h3><p>Thanksgiving Love Baskets and Christmas Joy for families who need it most.</p><span class="pbf-more">Give a basket &rarr;</span></div></a>
+    <a class="pbf-card pbf-reveal" data-tilt href="/get-involved"><div class="pbf-media" data-bg="/media/web/welcome-2-sm.jpg" role="img" aria-label="Two young volunteers wearing purple Peggy Beatrice Foundation aprons"></div><div class="pbf-body"><h3>Get Involved</h3><p>Volunteer, sponsor, donate supplies or join our social media team.</p><span class="pbf-more">Find your place &rarr;</span></div></a>
   </div>
 </section>
 
@@ -245,10 +262,10 @@
                     one family at a time. <strong>Thank you</strong>  for supporting our mission and for your kind generosity.
                 </h2>
             </div>
-            <a title="contact us" id="quick-action" class="icon" href="./contact"></a>
+            <a title="contact us" id="quick-action" class="icon" href="./contact" aria-label="Contact us"></a>
             <footer class="content-parent column-parent">
                 <div class="content-parent">
-                    <h4>Links</h4>
+                    <h4 role="heading" aria-level="2">Links</h4>
                 </div>
                 <div class="content-parent">
                     <a href="./contact">Contact Us</a>
@@ -286,7 +303,7 @@
                 </div>
 <!-- PBF-PLUS:foot:END -->
 <div class="content-parent">
-                    <h4>Contact Info</h4>
+                    <h4 role="heading" aria-level="2">Contact Info</h4>
                 </div>
                 <div class="content-parent">
                     <p>(818) - 795 - 7139</p>
@@ -295,13 +312,13 @@
                     <p>info@peggybeatricefoundation.org</p>
                 </div>
                 <div id="socials-container" class="content-parent">
-                    <a title="go to instagram" href="https://www.instagram.com/peggybeatricefoundation/" target="_blank">
+                    <a title="go to instagram" href="https://www.instagram.com/peggybeatricefoundation/" target="_blank" rel="noopener" aria-label="Peggy Beatrice Foundation on Instagram (opens in a new tab)">
                         <div id="insta" class="social-icon"></div>
                     </a>
-                    <a title="go to facebook" href="https://www.facebook.com/peggybeatricefoundation" target="_blank">
+                    <a title="go to facebook" href="https://www.facebook.com/peggybeatricefoundation" target="_blank" rel="noopener" aria-label="Peggy Beatrice Foundation on Facebook (opens in a new tab)">
                         <div id="facebook" class="social-icon"></div>
                     </a>
-                    <a title="go to twitter" href="https://x.com/peggybeatrice" target="_blank">
+                    <a title="go to twitter" href="https://x.com/peggybeatrice" target="_blank" rel="noopener" aria-label="Peggy Beatrice Foundation on X (opens in a new tab)">
                         <div id="twitter" class="social-icon"></div>
                     </a>
                 </div>
@@ -312,75 +329,75 @@
             <div id="options-container" class="content-parent">
                 <div class="floating-container content-parent">
                     <a href="/">
-                        <img src="../icons/icons8-home.svg" class="menu-icons" alt="">
+                        <img src="../icons/icons8-home.svg" class="menu-icons" alt="" width="100" height="100">
                         Home
                     </a>
                 </div>
                 <div class="floating-container content-parent">
                     <a href="/about">
-                        <img src="../icons/icons8-about.svg" class="menu-icons" alt="">
+                        <img src="../icons/icons8-about.svg" class="menu-icons" alt="" width="100" height="100">
                         About
                     </a>
                 </div>                
                 <div class="floating-container content-parent">
                     <a href="/gallery">
-                        <img src="../icons/icons8-image-gallery-100.png" class="menu-icons" alt="">
+                        <img src="../icons/icons8-image-gallery-100.png" class="menu-icons" alt="" width="100" height="100">
                         Gallery
                     </a>
                 </div>
                 <div class="floating-container content-parent">
                     <a href="/contact">
-                        <img src="../icons/icons8-talk-100.png" class="menu-icons" alt="">
+                        <img src="../icons/icons8-talk-100.png" class="menu-icons" alt="" width="100" height="100">
                         Contact
                     </a>
                 </div> 
                 <div class="floating-container content-parent">
                     <a href="/programs">
-                        <img src="../icons/icons8-construction-worker-100.png" class="menu-icons" alt="">
+                        <img src="../icons/icons8-construction-worker-100.png" class="menu-icons" alt="" width="100" height="100">
                         Programs
                     </a>
                 </div>
                 <!-- PBF-PLUS:menu:START -->
 <div class="floating-container content-parent">
                     <a href="/legacy">
-                        <img src="../icons/icons8-caring-100.png" class="menu-icons" alt="">
+                        <img src="../icons/icons8-caring-100.png" class="menu-icons" alt="" width="100" height="100">
                         Our Story
                     </a>
                 </div>
                 <div class="floating-container content-parent">
                     <a href="/hydrate-with-heart">
-                        <img src="../icons/icons8-caring-100.png" class="menu-icons" alt="">
+                        <img src="../icons/icons8-caring-100.png" class="menu-icons" alt="" width="100" height="100">
                         Hydrate With Heart
                     </a>
                 </div>
                 <div class="floating-container content-parent">
                     <a href="/learn">
-                        <img src="../icons/icons8-talk-100.png" class="menu-icons" alt="">
+                        <img src="../icons/icons8-talk-100.png" class="menu-icons" alt="" width="100" height="100">
                         Learn
                     </a>
                 </div>
                 <div class="floating-container content-parent">
                     <a href="/impact">
-                        <img src="../icons/icons8-caring-100.png" class="menu-icons" alt="">
+                        <img src="../icons/icons8-caring-100.png" class="menu-icons" alt="" width="100" height="100">
                         Our Impact
                     </a>
                 </div>
                 <div class="floating-container content-parent">
                     <a href="/get-involved">
-                        <img src="../icons/icons8-social-100.png" class="menu-icons" alt="">
+                        <img src="../icons/icons8-social-100.png" class="menu-icons" alt="" width="100" height="100">
                         Get Involved
                     </a>
                 </div>
 <!-- PBF-PLUS:menu:END -->  
                 <div class="floating-container content-parent">
                     <a href="/donate">
-                        <img src="../icons/icons8-donate-100.png" class="menu-icons" alt="">
+                        <img src="../icons/icons8-donate-100.png" class="menu-icons" alt="" width="100" height="100">
                         Donate
                     </a>
                 </div>   
             </div>
             <div id="notification-modal" class="content-parent column-parent">
-                <h1></h1>
+                <h1 role="heading" aria-level="2"></h1>
                 <h2></h2>
                 <button id="notification-confirmation" type="button">Okay</button>
             </div>

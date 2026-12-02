@@ -9,19 +9,19 @@ SRC = ROOT / "frontend/public/src"
 SEC = ROOT / "tools/sections"
 PAGES = ["index", "about", "programs", "gallery", "contact", "donate", "volunteer", "more-info"]
 DESC = {
-    "index": "The Peggy Beatrice Foundation restores communities one family at a time through Serve-A-Soul, Hydrate With Heart, A Creative Wonderland and seasonal outreach in Los Angeles since 2013.",
+    "index": "Restoring Los Angeles communities one family at a time since 2013: 350,000+ meals through Serve-A-Soul, Hydrate With Heart, backpacks and holiday giving.",
     "about": "The mission, vision, founder and Board of Directors of the Peggy Beatrice Foundation.",
     "programs": "Serve-A-Soul, Hydrate With Heart, A Creative Wonderland, Backpack To School, Thanksgiving Love Baskets, Christmas Joy and Evening of Elegance.",
     "gallery": "Photos and videos from the Peggy Beatrice Foundation's journey since 2013.",
-    "contact": "Contact the Peggy Beatrice Foundation.",
-    "donate": "Donate to the Peggy Beatrice Foundation.",
+    "contact": "Contact the Peggy Beatrice Foundation in Los Angeles: call (818) 795-7139 or email info@peggybeatricefoundation.org to volunteer, partner or give.",
+    "donate": "Give to the Peggy Beatrice Foundation: $75 fills a family's Thanksgiving table, $50 brings water and a hot meal. Secure giving through Stripe.",
     "volunteer": "Volunteer with the Peggy Beatrice Foundation at Serve-A-Soul.",
     "more-info": "More information about the Peggy Beatrice Foundation.",
     "impact": "Our impact since 2013: the journey, the programs and what comes next.",
     "legacy": "Meet Grandma Peggy and Grandma Bea, the two Washington, D.C. grandmothers whose open doors inspired the Peggy Beatrice Foundation.",
-    "learn": "Free, interactive healthy-family lessons from the Peggy Beatrice Foundation: healthy lungs, knowing your pour, daily water and the jazz-era Washington our grandmothers knew.",
+    "learn": "Free, interactive healthy-family lessons from the Peggy Beatrice Foundation: healthy lungs, knowing your pour, daily water and jazz-era Washington.",
     "partners": "Grant and sponsorship partnerships with the Peggy Beatrice Foundation: documented outcomes, program funding targets, theory of change and our grant packet.",
-    "hydrate-with-heart": "Hydrate With Heart: clean, branded hydration stations that fuel wellness, spark conversation and fund the Peggy Beatrice Foundation's mission. Every drop creates opportunity.",
+    "hydrate-with-heart": "Hydrate With Heart brings clean, branded hydration stations to Los Angeles neighbors, schools and events. Every drop creates opportunity.",
     "get-involved": "Volunteer, sponsor, donate supplies, host a hydration station or join the Peggy Beatrice Foundation social media team.",
 }
 
@@ -105,8 +105,8 @@ def chrome(s, key):
     return s
 
 SITE = "https://peggybeatricefoundation.org"
-OG_IMG = {"hydrate-with-heart": "/media/web/hydration-stations.jpg", "about": "/media/board/pierre-johnson.jpg", "legacy": "/media/heritage/grandma-bea-restored-web.jpg", "learn": "/media/heritage/grandma-peggy-restored-web.jpg"}
-LD = """<script type="application/ld+json">{"@context":"https://schema.org","@type":"NGO","name":"Peggy Beatrice Foundation","url":"https://peggybeatricefoundation.org","logo":"https://peggybeatricefoundation.org/media/PBF%20Vector.png","foundingDate":"2013-03-29","description":"A Los Angeles 501(c)(3) restoring communities one family at a time through Serve-A-Soul, Hydrate With Heart, Backpack To School, A Creative Wonderland and holiday giving, in honor of the founder's grandmothers Peggy and Beatrice.","telephone":"+1-818-795-7139","email":"info@peggybeatricefoundation.org","areaServed":"Los Angeles, California","nonprofitStatus":"Nonprofit501c3","sameAs":["https://www.instagram.com/peggybeatricefoundation/","https://www.facebook.com/peggybeatricefoundation","https://x.com/peggybeatrice"]}</script>"""
+OG_IMG = {"hydrate-with-heart": "/media/web/hwh-bottle.jpg", "about": "/media/board/pierre-johnson.jpg", "legacy": "/media/heritage/grandma-bea-restored-web.jpg", "learn": "/media/heritage/grandma-peggy-restored-web.jpg"}
+LD = """<script type="application/ld+json">{"@context":"https://schema.org","@type":"NGO","name":"Peggy Beatrice Foundation","url":"https://peggybeatricefoundation.org","logo":"https://peggybeatricefoundation.org/media/PBF%20Vector.png","foundingDate":"2013-03-29","description":"A Los Angeles 501(c)(3) restoring communities one family at a time through Serve-A-Soul, Hydrate With Heart, Backpack To School, A Creative Wonderland and holiday giving, in honor of the founder's grandmothers, Grandma Peggy and Grandma Bea.","telephone":"+1-818-795-7139","email":"info@peggybeatricefoundation.org","areaServed":"Los Angeles, California","nonprofitStatus":"Nonprofit501c3","sameAs":["https://www.instagram.com/peggybeatricefoundation/","https://www.facebook.com/peggybeatricefoundation","https://x.com/peggybeatrice"]}</script>"""
 
 def finish(s, key):
     """Social sharing tags, structured data and small audit fixes, on every page."""
@@ -119,7 +119,43 @@ def finish(s, key):
         f'<meta property="og:url" content="{SITE}{path}">', f'<meta property="og:image" content="{img}">',
         '<meta name="twitter:card" content="summary_large_image">', f'<link rel="canonical" href="{SITE}{path}">'] + ([LD] if key == "index" else []))
     s = put(s, "og", og, "</head>")
+    # ---- audit fixes (accessibility, performance, SEO), safe to run repeatedly ----
+    FONTS = """<link rel="preconnect" href="https://fonts.googleapis.com">
+            <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+            <link rel="preload" as="font" type="font/woff2" crossorigin href="https://fonts.gstatic.com/s/zain/v4/syk8-y9lm7soMNXNkACV9tI.woff2">
+            <link rel="preload" as="font" type="font/woff2" crossorigin href="https://fonts.gstatic.com/s/zain/v4/sykz-y9lm7soOFbqhS23-_jHrlU.woff2">
+            <link rel="preload" as="font" type="font/woff2" crossorigin href="https://fonts.gstatic.com/s/zain/v4/sykz-y9lm7soOHLrhS23-_jHrlU.woff2">
+            <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zain:ital,wght@0,200;0,300;0,400;0,700;0,800;0,900;1,300;1,400&family=Major+Mono+Display&display=swap">"""
+    if "PBF-PLUS:fonts:START" in s:
+        s = put(s, "fonts", FONTS, "")
+    else:
+        i = s.find("<link rel=\"stylesheet\" href=\"./style/main.css\">")
+        if i < 0: i = s.find("<link rel=\"stylesheet\" href=\"/style/main.css\">")
+        if i >= 0: s = s[:i] + mark("fonts", FONTS) + "\n            " + s[i:]
+    if 'name="viewport"' not in s:
+        s = s.replace("<head>", '<head>\n            <meta charset="utf-8">\n            <meta name="viewport" content="width=device-width, initial-scale=1">', 1)
+    for js in ("script.js", "home_script.js", "gallery_script.js", "about_script.js", "contact_script.js", "volunteer_script.js", "more-info_script.js", "lottie.min.js"):
+        s = re.sub(r'<script src="([^"]*' + re.escape(js) + r')"></script>', r'<script src="\1" defer></script>', s)
+    for net, label in (("instagram.com", "Instagram"), ("facebook.com", "Facebook"), ("x.com", "X")):
+        s = re.sub(r'<a href="(https://(?:www\.)?' + re.escape(net) + r'[^"]*)" target="_blank">', rf'<a href="\1" target="_blank" rel="noopener" aria-label="Peggy Beatrice Foundation on {label} (opens in a new tab)">', s)
+    s = re.sub(r'<a title="go to (instagram|facebook|twitter)" href="([^"]+)" target="_blank">', lambda m: f'<a title="go to {m.group(1)}" href="{m.group(2)}" target="_blank" rel="noopener" aria-label="Peggy Beatrice Foundation on {dict(instagram="Instagram", facebook="Facebook", twitter="X")[m.group(1)]} (opens in a new tab)">', s)
+    s = re.sub(r'(<div class="content-parent input-label">\s*)([^<]+?)(\s*</div>\s*<(?:input|select|textarea))(?![^>]*aria-label)', lambda m: m.group(1) + m.group(2) + m.group(3) + f' aria-label="{m.group(2).strip().rstrip(":").strip()}"', s)
+    s = re.sub(r'<a class="donation" href="([^"]+)" target="_blank">\$(\d+)</a>', r'<a class="donation" href="\1" target="_blank" rel="noopener" aria-label="Give $\2 securely with Stripe (opens in a new tab)">$\2</a>', s)
+    s = s.replace('<button title="toggle navigation" id="menu-button"></button>', '<button title="toggle navigation" id="menu-button" aria-label="Open the menu"></button>')
+    s = s.replace('<a title="contact us" id="quick-action" class="icon" href="./contact"></a>', '<a title="contact us" id="quick-action" class="icon" href="./contact" aria-label="Contact us"></a>')
+    s = re.sub(r'(<div id="logo-container" class="content-parent">\s*)<a href="/">', r'\1<a href="/" aria-label="Peggy Beatrice Foundation home">', s)
+    s = re.sub(r'<h4>(Links|Contact Info)</h4>', r'<h4 role="heading" aria-level="2">\1</h4>', s)
+    # one main heading per page: later h1 elements are announced as level 2 (look unchanged)
+    first = s.find("<h1")
+    if first >= 0:
+        head, tail = s[:first + 3], s[first + 3:]
+        tail = re.sub(r'<h1(?![^>]*aria-level)', '<h1 role="heading" aria-level="2"', tail)
+        s = head + tail
+    # photos below the fold load as you scroll (see lazyBg in legacy.js)
+    s = re.sub(r'(class="(?:pbf-media|lg-mo|pbf-tile|pbf-thumb)[^"]*"[^>]*?)style="background-image:url\(\'([^\']+)\'\)"', r'\1data-bg="\2"', s)
+    s = re.sub(r'style="background-image:url\(\'([^\']+)\'\)"((?:\s+[a-z-]+="[^"]*")*\s*class="(?:pbf-media|lg-mo|pbf-tile|pbf-thumb))', r'data-bg="\1"\2', s)
     s = s.replace('class="menu-icons">', 'class="menu-icons" alt="">')
+    s = re.sub(r'(<img src="\.\./icons/icons8-[^"]+" class="menu-icons" alt="")>', r'\1 width="100" height="100">', s)
     s = s.replace('href="/favicon-16x16.png"', 'href="/favicon/favicon-16x16.png"')
     return s
 
@@ -166,7 +202,7 @@ def main():
         (SRC / f"{k}.html").write_text(finish(s, k))
     shell = (SRC / "gallery.html").read_text()
     for key, title, loader in (("impact", "Our Impact", "rgba(44, 6, 79, 1)"), ("get-involved", "Get Involved", "rgba(231, 22, 197, 1)"),
-                               ("legacy", "Our Grandmothers, Peggy and Beatrice", "rgba(20, 2, 42, 1)"), ("learn", "Learn with Peggy and Bea", "rgba(79, 43, 255, 1)"),
+                               ("legacy", "Grandma Peggy and Grandma Bea", "rgba(20, 2, 42, 1)"), ("learn", "Learn with Grandma Peggy and Grandma Bea", "rgba(79, 43, 255, 1)"),
                                ("partners", "Funders and Partners", "rgba(44, 6, 79, 1)"),
                                ("hydrate-with-heart", "Hydrate With Heart", "rgba(13, 204, 255, 1)")):
         s = page_from(shell, key, title, sections["hydrate" if key == "hydrate-with-heart" else key], loader)

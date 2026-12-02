@@ -1,11 +1,21 @@
 <!DOCTYPE html>
     <html lang="en">
         <head>
+            <meta charset="utf-8">
+            <meta name="viewport" content="width=device-width, initial-scale=1">
             <title>Funders and Partners - Peggy Beatrice Foundation</title>
+            <!-- PBF-PLUS:fonts:START -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+            <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+            <link rel="preload" as="font" type="font/woff2" crossorigin href="https://fonts.gstatic.com/s/zain/v4/syk8-y9lm7soMNXNkACV9tI.woff2">
+            <link rel="preload" as="font" type="font/woff2" crossorigin href="https://fonts.gstatic.com/s/zain/v4/sykz-y9lm7soOFbqhS23-_jHrlU.woff2">
+            <link rel="preload" as="font" type="font/woff2" crossorigin href="https://fonts.gstatic.com/s/zain/v4/sykz-y9lm7soOHLrhS23-_jHrlU.woff2">
+            <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zain:ital,wght@0,200;0,300;0,400;0,700;0,800;0,900;1,300;1,400&family=Major+Mono+Display&display=swap">
+<!-- PBF-PLUS:fonts:END -->
             <link rel="stylesheet" href="./style/main.css">
-            <script src="./script/script.js"></script>
-            <script src="./script/gallery_script.js"></script>
-            <script src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.12.2/lottie.min.js"></script>
+            <script src="./script/script.js" defer></script>
+            <script src="./script/gallery_script.js" defer></script>
+            <script src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.12.2/lottie.min.js" defer></script>
             <link rel="apple-touch-icon" sizes="180x180" href="/favicon/apple-touch-icon.png">
             <link rel="icon" type="image/png" sizes="32x32" href="/favicon/favicon-32x32.png">
             <link rel="icon" type="image/png" sizes="16x16" href="/favicon/favicon-16x16.png">
@@ -31,7 +41,7 @@
         <body>
             <header>
                 <div id="logo-container" class="content-parent">
-                    <a href="/">
+                    <a href="/" aria-label="Peggy Beatrice Foundation home">
                         <div id="logo-image">
                         </div>
                     </a>
@@ -53,7 +63,7 @@
                     <div id="night-mode">
                     </div>
                     <div id="menu-container">
-                        <button title="toggle navigation" id="menu-button"></button>
+                        <button title="toggle navigation" id="menu-button" aria-label="Open the menu"></button>
                     </div>                    
                 </div>
             </header>
@@ -146,7 +156,7 @@
     <b>KTLA 5</b>
     <p>Featured in KTLA 5's <strong>Heroes at Home</strong> series for our Skid Row service. Past sponsors and partners include LA Care Health Plan, Amazon Studios, Freebeat, 10th Branding and Shaquille O'Neal, title sponsor of our 2023 Backpack To School game.</p>
   </div>
-  <div class="lg-mosaic lg-mosaic-4 pbf-reveal" style="margin-top:26px"><span class="lg-mo" role="img" aria-label="Two Amazon volunteers in orange shirts cheering by the dugout" style="background-image:url('/media/web/amazon-volunteers-sm.jpg')"></span><span class="lg-mo" role="img" aria-label="A classroom of young students with their science projects and our volunteers" style="background-image:url('/media/web/classroom-celebration-sm.jpg')"></span><span class="lg-mo" role="img" aria-label="Volunteers load boxes of holiday food from a van" style="background-image:url('/media/web/loading-thanksgiving-boxes-sm.jpg')"></span><span class="lg-mo" role="img" aria-label="Volunteers in purple shirts and gloves packing hot meals into to-go boxes" style="background-image:url('/media/web/packing-plates-sm.jpg')"></span></div>
+  <div class="lg-mosaic lg-mosaic-4 pbf-reveal" style="margin-top:26px"><span class="lg-mo" role="img" aria-label="Two Amazon volunteers in orange shirts cheering by the dugout" data-bg="/media/web/amazon-volunteers-sm.jpg"></span><span class="lg-mo" role="img" aria-label="A classroom of young students with their science projects and our volunteers" data-bg="/media/web/classroom-celebration-sm.jpg"></span><span class="lg-mo" role="img" aria-label="Volunteers load boxes of holiday food from a van" data-bg="/media/web/loading-thanksgiving-boxes-sm.jpg"></span><span class="lg-mo" role="img" aria-label="Volunteers in purple shirts and gloves packing hot meals into to-go boxes" data-bg="/media/web/packing-plates-sm.jpg"></span></div>
   <div class="lg-logos pbf-reveal" style="margin-top:26px">
     <img src="/media/sponsor-la-care.JPG" alt="LA Care Health Plan" loading="lazy">
     <img src="/media/sponsor-shaq.png" alt="Shaquille O'Neal" loading="lazy">
@@ -199,10 +209,10 @@
 </section>
 
 <!-- PBF-PLUS:body:END -->
-            <a title="contact us" id="quick-action" class="icon" href="./contact"></a>
+            <a title="contact us" id="quick-action" class="icon" href="./contact" aria-label="Contact us"></a>
             <footer class="content-parent column-parent">
                 <div class="content-parent">
-                    <h4>Links</h4>
+                    <h4 role="heading" aria-level="2">Links</h4>
                 </div>
                 <div class="content-parent">
                     <a href="./contact">Contact Us</a>
@@ -240,7 +250,7 @@
                 </div>
 <!-- PBF-PLUS:foot:END -->
 <div class="content-parent">
-                    <h4>Contact Info</h4>
+                    <h4 role="heading" aria-level="2">Contact Info</h4>
                 </div>
                 <div class="content-parent">
                     <p>(818) - 795 - 7139</p>
@@ -249,13 +259,13 @@
                     <p>info@peggybeatricefoundation.org</p>
                 </div>
                 <div id="socials-container" class="content-parent">
-                    <a href="https://www.instagram.com/peggybeatricefoundation/" target="_blank">
+                    <a href="https://www.instagram.com/peggybeatricefoundation/" target="_blank" rel="noopener" aria-label="Peggy Beatrice Foundation on Instagram (opens in a new tab)">
                         <div id="insta" class="social-icon"></div>
                     </a>
-                    <a href="https://www.facebook.com/peggybeatricefoundation" target="_blank">
+                    <a href="https://www.facebook.com/peggybeatricefoundation" target="_blank" rel="noopener" aria-label="Peggy Beatrice Foundation on Facebook (opens in a new tab)">
                         <div id="facebook" class="social-icon"></div>
                     </a>
-                    <a href="https://x.com/peggybeatrice" target="_blank">
+                    <a href="https://x.com/peggybeatrice" target="_blank" rel="noopener" aria-label="Peggy Beatrice Foundation on X (opens in a new tab)">
                         <div id="twitter" class="social-icon"></div>
                     </a>
                 </div>
@@ -266,69 +276,69 @@
             <div id="options-container" class="content-parent">
                 <div class="floating-container content-parent">
                     <a href="/">
-                        <img src="../icons/icons8-home.svg" class="menu-icons" alt="">
+                        <img src="../icons/icons8-home.svg" class="menu-icons" alt="" width="100" height="100">
                         Home
                     </a>
                 </div>
                 <div class="floating-container content-parent">
                     <a href="/about">
-                        <img src="../icons/icons8-about.svg" class="menu-icons" alt="">
+                        <img src="../icons/icons8-about.svg" class="menu-icons" alt="" width="100" height="100">
                         About
                     </a>
                 </div>                
                 <div class="floating-container content-parent">
                     <a href="/gallery">
-                        <img src="../icons/icons8-image-gallery-100.png" class="menu-icons" alt="">
+                        <img src="../icons/icons8-image-gallery-100.png" class="menu-icons" alt="" width="100" height="100">
                         Gallery
                     </a>
                 </div>
                 <div class="floating-container content-parent">
                     <a href="/contact">
-                        <img src="../icons/icons8-talk-100.png" class="menu-icons" alt="">
+                        <img src="../icons/icons8-talk-100.png" class="menu-icons" alt="" width="100" height="100">
                         Contact
                     </a>
                 </div> 
                 <div class="floating-container content-parent">
                     <a href="/programs">
-                        <img src="../icons/icons8-construction-worker-100.png" class="menu-icons" alt="">
+                        <img src="../icons/icons8-construction-worker-100.png" class="menu-icons" alt="" width="100" height="100">
                         Programs
                     </a>
                 </div>
                 <!-- PBF-PLUS:menu:START -->
 <div class="floating-container content-parent">
                     <a href="/legacy">
-                        <img src="../icons/icons8-caring-100.png" class="menu-icons" alt="">
+                        <img src="../icons/icons8-caring-100.png" class="menu-icons" alt="" width="100" height="100">
                         Our Story
                     </a>
                 </div>
                 <div class="floating-container content-parent">
                     <a href="/hydrate-with-heart">
-                        <img src="../icons/icons8-caring-100.png" class="menu-icons" alt="">
+                        <img src="../icons/icons8-caring-100.png" class="menu-icons" alt="" width="100" height="100">
                         Hydrate With Heart
                     </a>
                 </div>
                 <div class="floating-container content-parent">
                     <a href="/learn">
-                        <img src="../icons/icons8-talk-100.png" class="menu-icons" alt="">
+                        <img src="../icons/icons8-talk-100.png" class="menu-icons" alt="" width="100" height="100">
                         Learn
                     </a>
                 </div>
                 <div class="floating-container content-parent">
                     <a href="/impact">
-                        <img src="../icons/icons8-caring-100.png" class="menu-icons" alt="">
+                        <img src="../icons/icons8-caring-100.png" class="menu-icons" alt="" width="100" height="100">
                         Our Impact
                     </a>
                 </div>
                 <div class="floating-container content-parent">
                     <a href="/get-involved">
-                        <img src="../icons/icons8-social-100.png" class="menu-icons" alt="">
+                        <img src="../icons/icons8-social-100.png" class="menu-icons" alt="" width="100" height="100">
                         Get Involved
                     </a>
                 </div>
 <!-- PBF-PLUS:menu:END -->  
                 <div class="floating-container content-parent">
                     <a href="/donate">
-                        <img src="../icons/icons8-donate-100.png" class="menu-icons" alt="">
+                        <img src="../icons/icons8-donate-100.png" class="menu-icons" alt="" width="100" height="100">
                         Donate
                     </a>
                 </div>   

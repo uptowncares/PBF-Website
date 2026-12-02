@@ -1,12 +1,22 @@
 <!DOCTYPE html>
     <html lang="en">
         <head>
+            <meta charset="utf-8">
+            <meta name="viewport" content="width=device-width, initial-scale=1">
             <title>Donate - Peggy Beatrice Foundation</title>
+            <!-- PBF-PLUS:fonts:START -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+            <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+            <link rel="preload" as="font" type="font/woff2" crossorigin href="https://fonts.gstatic.com/s/zain/v4/syk8-y9lm7soMNXNkACV9tI.woff2">
+            <link rel="preload" as="font" type="font/woff2" crossorigin href="https://fonts.gstatic.com/s/zain/v4/sykz-y9lm7soOFbqhS23-_jHrlU.woff2">
+            <link rel="preload" as="font" type="font/woff2" crossorigin href="https://fonts.gstatic.com/s/zain/v4/sykz-y9lm7soOHLrhS23-_jHrlU.woff2">
+            <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zain:ital,wght@0,200;0,300;0,400;0,700;0,800;0,900;1,300;1,400&family=Major+Mono+Display&display=swap">
+<!-- PBF-PLUS:fonts:END -->
             <link rel="stylesheet" href="./style/main.css">
             <link rel="stylesheet" href="./style/donate.css">
 
-            <script src="./script/script.js"></script>
-            <script src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.12.2/lottie.min.js"></script>
+            <script src="./script/script.js" defer></script>
+            <script src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.12.2/lottie.min.js" defer></script>
             <script async src="https://js.stripe.com/v3/buy-button.js"></script>
             
             <link rel="apple-touch-icon" sizes="180x180" href="/favicon/apple-touch-icon.png">
@@ -18,13 +28,13 @@
             <link rel="stylesheet" href="/style/legacy.css">
             <script src="/script/plus.js" defer></script>
             <script src="/script/legacy.js" defer></script>
-            <meta name="description" content="Donate to the Peggy Beatrice Foundation.">
+            <meta name="description" content="Give to the Peggy Beatrice Foundation: $75 fills a family's Thanksgiving table, $50 brings water and a hot meal. Secure giving through Stripe.">
 <!-- PBF-PLUS:head:END -->
 <!-- PBF-PLUS:og:START -->
 <meta property="og:type" content="website">
             <meta property="og:site_name" content="Peggy Beatrice Foundation">
             <meta property="og:title" content="Donate - Peggy Beatrice Foundation">
-            <meta property="og:description" content="Donate to the Peggy Beatrice Foundation.">
+            <meta property="og:description" content="Give to the Peggy Beatrice Foundation: $75 fills a family's Thanksgiving table, $50 brings water and a hot meal. Secure giving through Stripe.">
             <meta property="og:url" content="https://peggybeatricefoundation.org/donate">
             <meta property="og:image" content="https://peggybeatricefoundation.org/media/web/team-portrait.jpg">
             <meta name="twitter:card" content="summary_large_image">
@@ -34,7 +44,7 @@
         <body>
             <header>
                 <div id="logo-container" class="content-parent">
-                    <a href="/">
+                    <a href="/" aria-label="Peggy Beatrice Foundation home">
                         <div id="logo-image">
                         </div>
                     </a>
@@ -54,7 +64,7 @@
                     <div id="night-mode">
                     </div>
                     <div id="menu-container">
-                        <button title="toggle navigation" id="menu-button"></button>
+                        <button title="toggle navigation" id="menu-button" aria-label="Open the menu"></button>
                     </div>                    
                 </div>
             </header>
@@ -63,7 +73,7 @@
   <div class="pbf-head pbf-reveal">
     <span class="pbf-kicker">Choose your gift</span>
     <h2 class="pbf-title" id="gv-h">See what your gift <em>does.</em></h2>
-    <p class="pbf-lead">Every gift keeps Peggy and Bea's door open. Pick an amount to see its impact, then give securely through Stripe. The Peggy Beatrice Foundation is a 501(c)(3) nonprofit.</p>
+    <p class="pbf-lead">Every gift keeps Grandma Peggy and Grandma Bea's door open. Pick an amount to see its impact, then give securely through Stripe. The Peggy Beatrice Foundation is a 501(c)(3) nonprofit.</p>
   </div>
   <div class="lg-give">
     <div class="pbf-reveal">
@@ -110,22 +120,22 @@
 
                         <div class="program-action-bar-left">
                             <div class="program-action">
-                                <a class="donation" href="https://buy.stripe.com/00w14mh1OgdlcTx8hj6kg05" target="_blank">$250</a>
+                                <a class="donation" href="https://buy.stripe.com/00w14mh1OgdlcTx8hj6kg05" target="_blank" rel="noopener" aria-label="Give $250 securely with Stripe (opens in a new tab)">$250</a>
                             </div>
                             <div class="program-action">
-                                <a class="donation" href="https://donate.stripe.com/aFa5kC5j68KT8Dh1SV6kg03" target="_blank">$100</a>
+                                <a class="donation" href="https://donate.stripe.com/aFa5kC5j68KT8Dh1SV6kg03" target="_blank" rel="noopener" aria-label="Give $100 securely with Stripe (opens in a new tab)">$100</a>
                             </div>
                             <div class="program-action">
-                                <a class="donation" href="https://buy.stripe.com/9B65kCeTGbX5dXB4136kg04" target="_blank">$50</a>
+                                <a class="donation" href="https://buy.stripe.com/9B65kCeTGbX5dXB4136kg04" target="_blank" rel="noopener" aria-label="Give $50 securely with Stripe (opens in a new tab)">$50</a>
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
-            <a title="contact us" id="quick-action" class="icon" href="./contact"></a>
+            <a title="contact us" id="quick-action" class="icon" href="./contact" aria-label="Contact us"></a>
             <footer class="content-parent column-parent">
                 <div class="content-parent">
-                    <h4>Links</h4>
+                    <h4 role="heading" aria-level="2">Links</h4>
                 </div>
                 <div class="content-parent">
                     <a href="./contact">Contact Us</a>
@@ -163,7 +173,7 @@
                 </div>
 <!-- PBF-PLUS:foot:END -->
 <div class="content-parent">
-                    <h4>Contact Info</h4>
+                    <h4 role="heading" aria-level="2">Contact Info</h4>
                 </div>
                 <div class="content-parent">
                     <p>(818) - 795 - 7139</p>
@@ -172,13 +182,13 @@
                     <p>info@peggybeatricefoundation.org</p>
                 </div>
                 <div id="socials-container" class="content-parent">
-                    <a href="https://www.instagram.com/peggybeatricefoundation/" target="_blank">
+                    <a href="https://www.instagram.com/peggybeatricefoundation/" target="_blank" rel="noopener" aria-label="Peggy Beatrice Foundation on Instagram (opens in a new tab)">
                         <div id="insta" class="social-icon"></div>
                     </a>
-                    <a href="https://www.facebook.com/peggybeatricefoundation" target="_blank">
+                    <a href="https://www.facebook.com/peggybeatricefoundation" target="_blank" rel="noopener" aria-label="Peggy Beatrice Foundation on Facebook (opens in a new tab)">
                         <div id="facebook" class="social-icon"></div>
                     </a>
-                    <a href="https://x.com/peggybeatrice" target="_blank">
+                    <a href="https://x.com/peggybeatrice" target="_blank" rel="noopener" aria-label="Peggy Beatrice Foundation on X (opens in a new tab)">
                         <div id="twitter" class="social-icon"></div>
                     </a>
                 </div>
@@ -189,75 +199,75 @@
             <div id="options-container" class="content-parent">
                 <div class="floating-container content-parent">
                     <a href="/">
-                        <img src="../icons/icons8-home.svg" class="menu-icons" alt="">
+                        <img src="../icons/icons8-home.svg" class="menu-icons" alt="" width="100" height="100">
                         Home
                     </a>
                 </div>
                 <div class="floating-container content-parent">
                     <a href="/about">
-                        <img src="../icons/icons8-about.svg" class="menu-icons" alt="">
+                        <img src="../icons/icons8-about.svg" class="menu-icons" alt="" width="100" height="100">
                         About
                     </a>
                 </div>                
                 <div class="floating-container content-parent">
                     <a href="/gallery">
-                        <img src="../icons/icons8-image-gallery-100.png" class="menu-icons" alt="">
+                        <img src="../icons/icons8-image-gallery-100.png" class="menu-icons" alt="" width="100" height="100">
                         Gallery
                     </a>
                 </div>
                 <div class="floating-container content-parent">
                     <a href="/contact">
-                        <img src="../icons/icons8-talk-100.png" class="menu-icons" alt="">
+                        <img src="../icons/icons8-talk-100.png" class="menu-icons" alt="" width="100" height="100">
                         Contact
                     </a>
                 </div> 
                 <div class="floating-container content-parent">
                     <a href="/programs">
-                        <img src="../icons/icons8-construction-worker-100.png" class="menu-icons" alt="">
+                        <img src="../icons/icons8-construction-worker-100.png" class="menu-icons" alt="" width="100" height="100">
                         Programs
                     </a>
                 </div>
                 <!-- PBF-PLUS:menu:START -->
 <div class="floating-container content-parent">
                     <a href="/legacy">
-                        <img src="../icons/icons8-caring-100.png" class="menu-icons" alt="">
+                        <img src="../icons/icons8-caring-100.png" class="menu-icons" alt="" width="100" height="100">
                         Our Story
                     </a>
                 </div>
                 <div class="floating-container content-parent">
                     <a href="/hydrate-with-heart">
-                        <img src="../icons/icons8-caring-100.png" class="menu-icons" alt="">
+                        <img src="../icons/icons8-caring-100.png" class="menu-icons" alt="" width="100" height="100">
                         Hydrate With Heart
                     </a>
                 </div>
                 <div class="floating-container content-parent">
                     <a href="/learn">
-                        <img src="../icons/icons8-talk-100.png" class="menu-icons" alt="">
+                        <img src="../icons/icons8-talk-100.png" class="menu-icons" alt="" width="100" height="100">
                         Learn
                     </a>
                 </div>
                 <div class="floating-container content-parent">
                     <a href="/impact">
-                        <img src="../icons/icons8-caring-100.png" class="menu-icons" alt="">
+                        <img src="../icons/icons8-caring-100.png" class="menu-icons" alt="" width="100" height="100">
                         Our Impact
                     </a>
                 </div>
                 <div class="floating-container content-parent">
                     <a href="/get-involved">
-                        <img src="../icons/icons8-social-100.png" class="menu-icons" alt="">
+                        <img src="../icons/icons8-social-100.png" class="menu-icons" alt="" width="100" height="100">
                         Get Involved
                     </a>
                 </div>
 <!-- PBF-PLUS:menu:END -->  
                 <div class="floating-container content-parent">
                     <a href="/donate">
-                        <img src="../icons/icons8-donate-100.png" class="menu-icons" alt="">
+                        <img src="../icons/icons8-donate-100.png" class="menu-icons" alt="" width="100" height="100">
                         Donate
                     </a>
                 </div>   
             </div>
             <div id="notification-modal" class="content-parent column-parent">
-                <h1></h1>
+                <h1 role="heading" aria-level="2"></h1>
                 <h2></h2>
                 <button id="notification-confirmation" type="button">Okay</button>
             </div>

@@ -12,7 +12,45 @@
   };
   const money = (n) => "$" + Math.round(n).toLocaleString("en-US");
 
-  document.addEventListener("DOMContentLoaded", () => { stage(); doors(); chain(); breathe(); pour(); hydrate(); quiz(); builder(); give(); });
+  document.addEventListener("DOMContentLoaded", () => { fastReveal(); lazyBg(); lazyPlay(); heroShow(); stage(); doors(); chain(); breathe(); pour(); hydrate(); quiz(); builder(); give(); });
+
+  /* ---------- Speed: lift the loading curtain early, load photos as they come near, play films only when seen ---------- */
+  function fastReveal() {
+    const pl = document.getElementById("page-load"); if (!pl) return;
+    setTimeout(() => { pl.classList.add("page-loaded"); const im = pl.firstElementChild; if (im) im.classList.add("page-loaded-image"); }, 150);
+  }
+  function lazyBg() {
+    const els = $$("[data-bg]:not(.hero-image)"); if (!els.length) return;
+    const show = (el) => { el.style.backgroundImage = `url('${el.dataset.bg}')`; el.removeAttribute("data-bg"); };
+    if (!("IntersectionObserver" in window)) { els.forEach(show); return; }
+    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { show(e.target); io.unobserve(e.target); } }), { rootMargin: "600px 0px" });
+    els.forEach((el) => io.observe(el));
+  }
+  function lazyPlay() {
+    const vids = $$("video[data-lazyplay]"); if (!vids.length || !("IntersectionObserver" in window)) return;
+    const slow = navigator.connection && (navigator.connection.saveData || /2g/.test(navigator.connection.effectiveType || ""));
+    const io = new IntersectionObserver((es) => es.forEach((e) => {
+      const v = e.target;
+      if (e.isIntersecting && !calm() && !reduce && !slow && matchMedia("(min-width: 900px)").matches) { v.preload = "auto"; v.play().catch(() => {}); }
+      else v.pause();
+    }), { threshold: 0.25 });
+    vids.forEach((v) => io.observe(v));
+  }
+
+  /* ---------- Home hero: the team first, then Skid Row and the streets we serve ---------- */
+  function heroShow() {
+    const box = $("#hero-show"); if (!box) return;
+    const slides = $$(".hero-image", box), cap = $(".hero-cap", box); let at = 0;
+    const load = (el) => { if (el && el.dataset.bg) { el.style.backgroundImage = `url('${el.dataset.bg}')`; delete el.dataset.bg; } };
+    const go = () => {
+      if (document.hidden || calm() || reduce) return;
+      const next = (at + 1) % slides.length; load(slides[(next + 1) % slides.length]);
+      slides[at].classList.remove("show-hero-image"); slides[next].classList.add("show-hero-image"); at = next;
+      if (cap) { cap.style.opacity = 0; setTimeout(() => { cap.textContent = slides[at].dataset.cap || ""; cap.style.opacity = 1; }, 500); }
+    };
+    addEventListener("load", () => load(slides[1]));
+    setInterval(go, 6000);
+  }
 
   /* ---------- Stage: pointer and tilt give depth, scrolling moves through time ---------- */
   function stage() {
@@ -129,42 +167,108 @@
         wrap.appendChild(g);
       }
       head.textContent = `${count} of ${target} cups`;
-      body.textContent = count >= target ? "Goal reached for today. Your body thanks you, and so would Peggy and Bea." : `${target - count} cup${target - count === 1 ? "" : "s"} to go. Tap a glass each time you drink one.`;
+      body.textContent = count >= target ? "Goal reached for today. Your body thanks you, and so would Grandma Peggy and Grandma Bea." : `${target - count} cup${target - count === 1 ? "" : "s"} to go. Tap a glass each time you drink one.`;
     };
     const save = () => store.set("pbf-water", JSON.stringify({ d: today, n: count }));
     segs.forEach((b) => b.addEventListener("click", () => { target = +b.dataset.cups; store.set("pbf-water-target", target); count = Math.min(count, target); save(); paint(); }));
     paint();
   }
 
-  /* ---------- Lesson 4: The world Grandma Peggy knew (quiz) ---------- */
+  /* ---------- Lesson 4: game time. Five games drawn from a shuffled question bank ---------- */
+  const BANK = {
+    broadway: [
+      { q: "Duke Ellington, who the family remembers visiting Grandma Peggy's house, was born in which city?", o: ["Washington, D.C.", "New Orleans", "Chicago", "Harlem, New York"], why: "Edward Kennedy \"Duke\" Ellington was born in Washington, D.C., in 1899." },
+      { q: "Washington's U Street corridor was so full of theaters and jazz clubs that it earned what nickname?", o: ["Black Broadway", "Tin Pan Alley", "The Great White Way", "Music Row"], why: "U Street was known as \"Black Broadway\", the heart of Black arts and nightlife in Washington, D.C." },
+      { q: "Before his first book was published, Langston Hughes worked in Washington, D.C. as what?", o: ["A hotel busboy", "A newspaper editor", "A jazz pianist", "A schoolteacher"], why: "In 1925 Hughes bussed tables at the Wardman Park Hotel, where he left poems for the poet Vachel Lindsay." },
+      { q: "What was the title of Langston Hughes's first book of poems, published in 1926?", o: ["The Weary Blues", "Their Eyes Were Watching God", "Invisible Man", "Native Son"], why: "The Weary Blues came out in 1926. The other three are famous books by other Black authors." },
+      { q: "Bull Moose Jackson, Grandma Peggy's husband for a time, had a number 1 R&B hit with which song?", o: ["\"I Love You, Yes I Do\"", "\"Take the A Train\"", "\"At Last\"", "\"Mood Indigo\""], why: "\"I Love You, Yes I Do\" (1947) sold about a million copies and topped the R&B chart." },
+      { q: "Which instrument made Bull Moose Jackson famous?", o: ["Tenor saxophone", "Trumpet", "Piano", "Upright bass"], why: "He was a tenor saxophonist and singer who led the Buffalo Bearcats." },
+      { q: "After his touring years, Bull Moose Jackson took a job at which Washington, D.C. institution?", o: ["Howard University", "The Smithsonian", "The Kennedy Center", "The Library of Congress"], why: "When rock and roll changed the music business, he worked in Howard University's food service." },
+      { q: "Howard University, a historically Black university in Washington, D.C., was founded in which year?", o: ["1867", "1901", "1920", "1954"], why: "Howard University was founded in 1867." },
+      { q: "Which instrument did Duke Ellington play while leading his orchestra?", o: ["Piano", "Clarinet", "Drums", "Trombone"], why: "Ellington led his famous orchestra from the piano." },
+      { q: "Which famous song is Etta James, \"Auntie Etta\" to the family, best known for?", o: ["\"At Last\"", "\"Respect\"", "\"Lean On Me\"", "\"My Girl\""], why: "Etta James recorded \"At Last\" in 1960. \"Respect\" was Aretha Franklin, \"Lean On Me\" Bill Withers and \"My Girl\" the Temptations." },
+      { q: "The Howard Theatre, a landmark of Black Broadway, first opened in which year?", o: ["1910", "1950", "1975", "1890"], why: "The Howard Theatre on T Street opened in 1910, years before Harlem's Apollo became famous." },
+      { q: "Edward Kennedy Ellington's famous nickname was what?", o: ["Duke", "Count", "King", "Prince"], why: "Childhood friends called him \"Duke\" for his elegant manners. \"Count\" was Count Basie." },
+    ],
+    family: [
+      { q: "The Peggy Beatrice Foundation is named for whom?", o: ["The founder's two grandmothers", "Two famous singers", "The founder's daughters", "Two Los Angeles streets"], why: "It honors the founder's grandmothers, Grandma Peggy and Grandma Bea." },
+      { q: "Grandma Peggy and Grandma Bea made their homes in which city?", o: ["Washington, D.C.", "Los Angeles", "Atlanta", "Detroit"], why: "Both grandmothers lived in Northwest Washington, D.C." },
+      { q: "Grandma Peggy came of age during which musical era?", o: ["Jazz and swing", "Disco", "Hip hop", "Grunge"], why: "She was an entertainer during the jazz and swing era of the 1950s and 1960s." },
+      { q: "Grandma Bea's large family home was known for what?", o: ["Eight young women under one roof", "A famous recording studio", "A corner bakery", "A rooftop garden"], why: "Grandma Bea kept a big home with eight young women growing up under one roof." },
+      { q: "What three gifts did both grandmothers offer anyone at their door?", o: ["A hot meal, a prayer and an encouraging word", "Money, a car and a job", "Tickets, records and posters", "A map, a key and a coat"], why: "That open door is the heart of everything the foundation does." },
+      { q: "In what year did Serve-A-Soul begin?", o: ["2013", "2003", "2019", "1996"], why: "The first meal was served on March 29, 2013." },
+      { q: "What did the founder cook on his apartment grill for the very first Skid Row feeding?", o: ["200 burgers", "50 pizzas", "100 tacos", "300 sandwiches"], why: "He grilled 200 burgers, and a family member sponsored that first feeding." },
+      { q: "How many meals has Serve-A-Soul served since 2013?", o: ["More than 350,000", "About 5,000", "About 50,000", "Exactly 1,000"], why: "More than 350,000 meals, in addition to all of the foundation's other programs." },
+      { q: "Which Los Angeles neighborhood does Serve-A-Soul serve every week?", o: ["Skid Row", "Beverly Hills", "Malibu", "Santa Monica Pier"], why: "Volunteers serve meals, water and supplies on Skid Row." },
+      { q: "Which TV station featured the foundation in its Heroes at Home series?", o: ["KTLA 5", "CNN", "ESPN", "PBS Kids"], why: "KTLA 5 featured our Skid Row service in \"The Love of Grandmothers.\"" },
+      { q: "What is the name of the foundation's Thanksgiving program?", o: ["Love Baskets", "Turkey Trot", "Harvest Run", "Gravy Train"], why: "Thanksgiving Love Baskets give families a full holiday meal, more than 30 pounds of food each." },
+      { q: "Which program helps young people ages 12 to 18 explore art, music, film and more?", o: ["A Creative Wonderland", "Backpack To School", "Serve-A-Soul", "Christmas Joy"], why: "A Creative Wonderland pairs youth with mentors and hands-on creative tools." },
+      { q: "How do students get backpacks from the foundation?", o: ["At a celebrity softball or basketball game", "By mail order", "At the airport", "From a vending machine"], why: "Backpack To School pairs a charity game with more than 2,000 fully stocked backpacks over the years." },
+    ],
+    water: [
+      { q: "What is the Hydrate With Heart motto?", o: ["Every drop creates opportunity", "Just add water", "Drink up, buttercup", "Stay cool"], why: "Every drop creates opportunity: water that serves people and funds the mission." },
+      { q: "About how much of an adult's body weight is water?", o: ["About 60 percent", "About 10 percent", "About 90 percent", "About 30 percent"], why: "Water makes up roughly 60 percent of an adult's body." },
+      { q: "How many fluid ounces are in one cup?", o: ["8", "4", "12", "16"], why: "One cup is 8 fluid ounces." },
+      { q: "The National Academies suggest about how much total water a day for women?", o: ["About 11.5 cups", "About 3 cups", "About 25 cups", "About 6 cups"], why: "About 11.5 cups for women and about 15.5 cups for men, from all drinks and foods." },
+      { q: "And for men, about how much total water a day?", o: ["About 15.5 cups", "About 5 cups", "About 30 cups", "About 9 cups"], why: "About 15.5 cups a day for men, including water from food." },
+      { q: "Roughly how much of our daily water comes from food?", o: ["About one fifth", "None of it", "About half", "Almost all of it"], why: "Food supplies about 20 percent. Fruits and vegetables are especially watery." },
+      { q: "Which is a common sign that your body needs more water?", o: ["Dark yellow urine", "Cold hands", "Hiccups", "Sneezing"], why: "Dark yellow urine, thirst, headache and tiredness can all signal you need water." },
+      { q: "On a hot outreach day, what helps prevent heat illness?", o: ["Water, shade and rest", "Coffee and sun", "Skipping meals", "Heavy jackets"], why: "Drink water often, find shade and take breaks. That is part of every hydration station briefing." },
+      { q: "About how many bottles does Hydrate With Heart distribute each year?", o: ["100,000+", "500", "5,000", "1 million"], why: "More than 100,000 bottles a year, from more than 20 stations." },
+      { q: "Which of these foods is mostly water?", o: ["Watermelon", "Crackers", "Peanut butter", "Bread"], why: "Watermelon is about 92 percent water." },
+      { q: "Who can host a Hydrate With Heart station?", o: ["Schools, churches, teams and community events", "Only airports", "Only hospitals", "No one"], why: "Any school, church, shelter, team or event can request a station through Get Involved." },
+    ],
+    health: [
+      { q: "How soon after the last cigarette do heart rate and blood pressure start to drop?", o: ["20 minutes", "1 week", "1 year", "10 years"], why: "According to the World Health Organization, within 20 minutes." },
+      { q: "About 12 hours after quitting smoking, what returns to normal?", o: ["Carbon monoxide in the blood", "Eyesight", "Hair color", "Height"], why: "The carbon monoxide level in the blood drops to normal within about 12 hours." },
+      { q: "One year after quitting, the risk of coronary heart disease is about what?", o: ["Half that of a smoker", "Twice as high", "Unchanged", "Zero"], why: "About half that of someone who still smokes, according to the WHO." },
+      { q: "Ten years after quitting, lung cancer risk falls to about what?", o: ["Half that of a smoker", "The same as a smoker", "Ten times higher", "A quarter of a percent"], why: "About half that of a smoker, with lower risks of several other cancers too." },
+      { q: "What is the free national number for help quitting smoking?", o: ["1-800-QUIT-NOW", "911", "411", "1-800-FLOWERS"], why: "1-800-QUIT-NOW (1-800-784-8669) offers free coaching in every state." },
+      { q: "In the US, a standard drink of beer (5 percent alcohol) is how many ounces?", o: ["12 ounces", "5 ounces", "24 ounces", "1.5 ounces"], why: "12 ounces of regular beer is one standard drink." },
+      { q: "A standard drink of wine (12 percent alcohol) is how many ounces?", o: ["5 ounces", "12 ounces", "1.5 ounces", "8 ounces"], why: "5 ounces of wine is one standard drink." },
+      { q: "A standard drink of spirits, like gin or vodka (40 percent alcohol), is how many ounces?", o: ["1.5 ounces", "5 ounces", "8 ounces", "12 ounces"], why: "A 1.5-ounce shot of 40 percent spirits is one standard drink." },
+      { q: "How much pure alcohol is in one US standard drink?", o: ["0.6 fluid ounces", "2 fluid ounces", "0.1 fluid ounces", "5 fluid ounces"], why: "0.6 fluid ounces, or 14 grams, according to NIAAA." },
+      { q: "What number do you call or text for the Suicide and Crisis Lifeline?", o: ["988", "211", "311", "711"], why: "988 connects you to the Suicide and Crisis Lifeline, any time." },
+      { q: "When is SAMHSA's National Helpline (1-800-662-4357) open?", o: ["24 hours a day, every day", "Weekdays only", "Mornings only", "Once a month"], why: "It is free, confidential and open 24/7." },
+      { q: "In Los Angeles County, which number connects you to food, housing and health resources?", o: ["211", "988", "411", "611"], why: "211 LA connects people to local services." },
+    ],
+  };
+  const NAMES = { broadway: "Black Broadway", family: "Our Family Story", water: "Hydrate With Heart", health: "Healthy Family", mix: "Mix It Up" };
   function quiz() {
     const box = $(".lg-quiz"); if (!box) return;
-    const Q = [
-      { q: "Duke Ellington, who the family remembers visiting Grandma Peggy's house, was born in which city?", o: ["New Orleans", "Washington, D.C.", "Chicago", "Harlem, New York"], a: 1, why: "Edward Kennedy \"Duke\" Ellington was born in Washington, D.C., in 1899 and grew up there before taking his band to New York." },
-      { q: "Washington's U Street corridor was so full of theaters and jazz clubs that it earned what nickname?", o: ["Tin Pan Alley", "The Great White Way", "Black Broadway", "Music Row"], a: 2, why: "U Street was known as \"Black Broadway\", the heart of Black arts, business and nightlife in Washington, D.C., before Harlem's Renaissance took the spotlight." },
-      { q: "Before his first book was published, poet Langston Hughes worked in Washington, D.C. as what?", o: ["A newspaper editor", "A hotel busboy", "A jazz pianist", "A schoolteacher"], a: 1, why: "In 1925 Hughes bussed tables at the Wardman Park Hotel, where he left poems beside the plate of poet Vachel Lindsay. His first book, The Weary Blues, followed in 1926." },
-      { q: "Saxophonist and singer Bull Moose Jackson, Grandma Peggy's husband for a time, had a number 1 R&B hit with which song?", o: ["\"I Love You, Yes I Do\"", "\"Take the A Train\"", "\"At Last\"", "\"Mood Indigo\""], a: 0, why: "\"I Love You, Yes I Do\" (1947) sold about a million copies and topped the R&B chart. \"Take the A Train\" and \"Mood Indigo\" are Ellington classics, and \"At Last\" belongs to Etta James." },
-      { q: "After his touring years, Bull Moose Jackson took a job at which Washington, D.C. institution?", o: ["The Smithsonian", "Howard University", "The Kennedy Center", "The Library of Congress"], a: 1, why: "When rock and roll changed the music business, he worked in Howard University's food service before returning to the stage in the 1980s." },
-    ];
-    let i = 0, score = 0;
-    const card = $(".lg-q", box), bar = $(".lg-q-bar span", box), next = $("[data-quiz-next]", box);
+    const ROUND = 5, card = $(".lg-q", box), bar = $(".lg-q-bar span", box), streakEl = $(".lg-streak", box), next = $("[data-quiz-next]", box), picks = $$(".lg-games button", box);
+    const shuffle = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+    const seenKey = (g) => "pbf-quiz-seen-" + g;
+    const getSeen = (g) => { try { return JSON.parse(store.get(seenKey(g)) || "[]"); } catch (e) { return []; } };
+    let game = "broadway", round = [], i = 0, score = 0, streak = 0;
+    const pool = (g) => g === "mix" ? Object.entries(BANK).flatMap(([k, list]) => list.map((x, n) => ({ ...x, id: k + n }))) : BANK[g].map((x, n) => ({ ...x, id: g + n }));
+    const deal = () => {
+      const all = pool(game), seen = getSeen(game), fresh = shuffle(all.filter((x) => !seen.includes(x.id))), old = all.filter((x) => seen.includes(x.id)).sort((x, y) => seen.lastIndexOf(x.id) - seen.lastIndexOf(y.id));
+      round = fresh.concat(old).slice(0, ROUND).map((x) => { const opts = shuffle(x.o); return { ...x, opts, a: opts.indexOf(x.o[0]) }; });
+      const ids = round.map((x) => x.id); const s2 = seen.filter((x) => !ids.includes(x)).concat(ids).slice(-all.length); store.set(seenKey(game), JSON.stringify(s2));
+      i = 0; score = 0; streak = 0; render();
+    };
     const render = () => {
-      if (i >= Q.length) {
-        bar.textContent = `Score: ${score} of ${Q.length}`;
-        card.innerHTML = `<h3>${score === Q.length ? "Perfect. Grandma Peggy would be proud." : `You scored ${score} of ${Q.length}.`}</h3><p class="lg-why">Every answer is part of the world that raised the women who raised our founder. Share the quiz with someone who loves this music.</p>`;
-        next.textContent = "Play again"; next.hidden = false; card.querySelector("h3").setAttribute("tabindex", "-1"); card.querySelector("h3").focus(); return;
+      streakEl.textContent = streak >= 2 ? `${streak} in a row!` : "";
+      if (i >= round.length) {
+        bar.textContent = `${NAMES[game]}: ${score} of ${round.length}`;
+        const msg = score === round.length ? "Perfect round. Grandma Peggy and Grandma Bea would be proud." : score >= 3 ? `Nice work: ${score} of ${round.length}.` : `You scored ${score} of ${round.length}. Play again for new questions.`;
+        card.innerHTML = `<h3 tabindex="-1">${msg}</h3><p class="lg-why">Play this game again for a fresh set of questions, or choose another game above.</p>`;
+        next.textContent = "Play again with new questions"; next.hidden = false; card.querySelector("h3").focus(); return;
       }
-      const it = Q[i]; bar.textContent = `Question ${i + 1} of ${Q.length}`; next.hidden = true; next.textContent = i === Q.length - 1 ? "See my score" : "Next question";
-      card.innerHTML = `<h3 tabindex="-1">${it.q}</h3><div class="lg-opts" role="group" aria-label="Answers">${it.o.map((o, j) => `<button type="button" data-j="${j}">${o}</button>`).join("")}</div><p class="lg-why" role="status" aria-live="polite"></p>`;
+      const it = round[i]; bar.textContent = `${NAMES[game]}: question ${i + 1} of ${round.length}`; next.hidden = true; next.textContent = i === round.length - 1 ? "See my score" : "Next question";
+      card.innerHTML = `<h3 tabindex="-1">${it.q}</h3><div class="lg-opts" role="group" aria-label="Answers">${it.opts.map((o, j) => `<button type="button" data-j="${j}">${o}</button>`).join("")}</div><p class="lg-why" role="status" aria-live="polite"></p>`;
       $$(".lg-opts button", card).forEach((b) => b.addEventListener("click", () => {
-        const j = +b.dataset.j, ok = j === it.a; if (ok) score++;
+        const j = +b.dataset.j, ok = j === it.a; if (ok) { score++; streak++; } else streak = 0;
         $$(".lg-opts button", card).forEach((x, k) => { x.disabled = true; if (k === it.a) x.classList.add("right"); else if (k === j) x.classList.add("wrong"); });
         $(".lg-why", card).textContent = (ok ? "Correct. " : "Not quite. ") + it.why;
+        streakEl.textContent = streak >= 2 ? `${streak} in a row!` : "";
         next.hidden = false; next.focus();
       }));
     };
-    next.addEventListener("click", () => { if (i >= Q.length) { i = 0; score = 0; } else i++; render(); if (i < Q.length) card.querySelector("h3").focus(); });
-    render();
+    next.addEventListener("click", () => { if (i >= round.length) deal(); else { i++; render(); if (i < round.length) card.querySelector("h3").focus(); } });
+    picks.forEach((b) => b.addEventListener("click", () => { picks.forEach((x) => x.setAttribute("aria-pressed", String(x === b))); game = b.dataset.game; deal(); card.querySelector("h3").focus(); }));
+    deal();
   }
 
   /* ---------- Funders: build a funding portfolio ---------- */
@@ -196,7 +300,7 @@
     const pick = (b) => {
       btns.forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
       title.textContent = b.dataset.title; text.textContent = b.dataset.text; go.href = b.dataset.href;
-      go.textContent = `Give ${b.dataset.label} securely`;
+      go.innerHTML = `Give ${b.dataset.label} securely<span class="pbf-sr"> with Stripe (opens in a new tab)</span>`;
     };
     btns.forEach((b) => b.addEventListener("click", () => pick(b)));
     honor?.addEventListener("change", () => { $("[data-honor-note]", box).hidden = !honor.checked; });
