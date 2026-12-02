@@ -85,7 +85,7 @@
     const lb = $(".pbf-lightbox"); if (!lb) return;
     const img = $("img", lb), cap = $("figcaption", lb); let at = 0, opener = null;
     const visible = () => tiles.filter((t) => !t.hidden);
-    const show = (i) => { const list = visible(); at = (i + list.length) % list.length; const t = list[at]; img.src = t.dataset.full; img.alt = t.dataset.alt || ""; cap.textContent = t.dataset.alt || ""; };
+    const show = (i) => { const list = visible(); at = (i + list.length) % list.length; const t = list[at]; img.srcset = t.dataset.k4 ? `${t.dataset.full} 1600w, ${t.dataset.k4} 3840w` : ""; img.sizes = "92vw"; img.src = t.dataset.full; img.alt = t.dataset.alt || ""; cap.textContent = t.dataset.alt || ""; };
     const close = () => { lb.hidden = true; document.body.style.overflow = ""; opener?.focus(); };
     tiles.forEach((t) => t.addEventListener("click", () => { opener = t; show(visible().indexOf(t)); lb.hidden = false; document.body.style.overflow = "hidden"; $(".pbf-lb-close", lb).focus(); }));
     $(".pbf-lb-close", lb).addEventListener("click", close);

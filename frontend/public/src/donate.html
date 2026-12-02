@@ -6,19 +6,30 @@
             <link rel="stylesheet" href="./style/donate.css">
 
             <script src="./script/script.js"></script>
-            <script src="./script/donation_script.js"></script>
             <script src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.12.2/lottie.min.js"></script>
             <script async src="https://js.stripe.com/v3/buy-button.js"></script>
             
             <link rel="apple-touch-icon" sizes="180x180" href="/favicon/apple-touch-icon.png">
             <link rel="icon" type="image/png" sizes="32x32" href="/favicon/favicon-32x32.png">
-            <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+            <link rel="icon" type="image/png" sizes="16x16" href="/favicon/favicon-16x16.png">
             <link rel="manifest" href="/favicon/site.webmanifest">
         <!-- PBF-PLUS:head:START -->
 <link rel="stylesheet" href="/style/plus.css">
+            <link rel="stylesheet" href="/style/legacy.css">
             <script src="/script/plus.js" defer></script>
+            <script src="/script/legacy.js" defer></script>
             <meta name="description" content="Donate to the Peggy Beatrice Foundation.">
 <!-- PBF-PLUS:head:END -->
+<!-- PBF-PLUS:og:START -->
+<meta property="og:type" content="website">
+            <meta property="og:site_name" content="Peggy Beatrice Foundation">
+            <meta property="og:title" content="Donate - Peggy Beatrice Foundation">
+            <meta property="og:description" content="Donate to the Peggy Beatrice Foundation.">
+            <meta property="og:url" content="https://peggybeatricefoundation.org/donate">
+            <meta property="og:image" content="https://peggybeatricefoundation.org/media/web/team-portrait.jpg">
+            <meta name="twitter:card" content="summary_large_image">
+            <link rel="canonical" href="https://peggybeatricefoundation.org/donate">
+<!-- PBF-PLUS:og:END -->
 </head>
         <body>
             <header>
@@ -47,6 +58,40 @@
                     </div>                    
                 </div>
             </header>
+<!-- PBF-PLUS:give:START -->
+<section class="pbf-section" id="give" aria-labelledby="gv-h">
+  <div class="pbf-head pbf-reveal">
+    <span class="pbf-kicker">Choose your gift</span>
+    <h2 class="pbf-title" id="gv-h">See what your gift <em>does.</em></h2>
+    <p class="pbf-lead">Every gift keeps Peggy and Bea's door open. Pick an amount to see its impact, then give securely through Stripe. The Peggy Beatrice Foundation is a 501(c)(3) nonprofit.</p>
+  </div>
+  <div class="lg-give">
+    <div class="pbf-reveal">
+      <div class="lg-amounts" role="group" aria-label="Gift amount">
+        <button type="button" aria-pressed="false" data-label="$50" data-href="https://buy.stripe.com/9B65kCeTGbX5dXB4136kg04" data-title="$50 keeps the water flowing." data-text="Hydration and hot food for neighbors at a Tuesday Serve-A-Soul, served with dignity and an encouraging word.">$50<small>Water and a meal</small></button>
+        <button type="button" aria-pressed="true" data-label="$75" data-href="https://donate.stripe.com/aFa5kC5j68KT8Dh1SV6kg03" data-title="$75 fills one family's Thanksgiving table." data-text="One Thanksgiving Love Basket with more than 30 pounds of food for a family in need. On the next page, set your amount to $75.">$75<small>One Love Basket</small></button>
+        <button type="button" aria-pressed="false" data-label="$100" data-href="https://donate.stripe.com/aFa5kC5j68KT8Dh1SV6kg03" data-title="$100 sends kids to class ready." data-text="Helps stock backpacks with school supplies for students at our Backpack To School game.">$100<small>Backpacks and supplies</small></button>
+        <button type="button" aria-pressed="false" data-label="$250" data-href="https://buy.stripe.com/00w14mh1OgdlcTx8hj6kg05" data-title="$250 opens a creative door." data-text="Helps provide mentor-led sessions and take-home creative tools for young people in A Creative Wonderland.">$250<small>A young creator</small></button>
+        <button type="button" aria-pressed="false" data-label="$375" data-href="https://donate.stripe.com/aFa5kC5j68KT8Dh1SV6kg03" data-title="$375 feeds five families." data-text="Five Thanksgiving Love Baskets, each with more than 30 pounds of food. On the next page, set your amount to $375.">$375<small>Five Love Baskets</small></button>
+        <button type="button" aria-pressed="false" data-label="your gift" data-href="https://donate.stripe.com/aFa5kC5j68KT8Dh1SV6kg03" data-title="Every amount matters." data-text="Choose any amount on the next page. Your gift supports the program where the need is greatest that week.">Other<small>Any amount</small></button>
+      </div>
+    </div>
+    <div class="lg-impact pbf-reveal">
+      <div>
+        <span class="pbf-kicker" style="color:var(--cyanish)">Your impact</span>
+        <h3 data-gift-title></h3>
+        <p data-gift-text style="margin-top:10px"></p>
+      </div>
+      <label class="lg-honor"><input type="checkbox" id="lg-honor"> Make this a tribute gift in honor of Grandma Peggy and Grandma Bea, or someone who opened their door for you.</label>
+      <p data-honor-note hidden style="font-size:16px">On the next page, add the name you are honoring in the note or reference field, or email it to <a href="mailto:info@peggybeatricefoundation.org" style="color:#fff;text-decoration:underline">info@peggybeatricefoundation.org</a> and we will send a card on your behalf.</p>
+      <a class="pbf-btn pbf-btn-main" data-gift-go href="https://donate.stripe.com/aFa5kC5j68KT8Dh1SV6kg03" target="_blank" rel="noopener">Give securely</a>
+      <p style="font-size:14px;opacity:.8;margin:0">Opens Stripe's secure checkout in a new tab. Cards, Cash App Pay, Affirm and Klarna accepted. Gift impact describes how gifts are used across each program.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PBF-PLUS:give:END -->
+
             <div id="image-with-caption" class="content-parent column-parent" style="position: relative;">
                 <h1>
                     Donate
@@ -101,6 +146,15 @@
                 <div class="content-parent">
                     <a href="/get-involved">Get Involved</a>
                 </div>
+                <div class="content-parent">
+                    <a href="/legacy">Our Story</a>
+                </div>
+                <div class="content-parent">
+                    <a href="/learn">Learn</a>
+                </div>
+                <div class="content-parent">
+                    <a href="/partners">Funders and Partners</a>
+                </div>
 <!-- PBF-PLUS:foot:END -->
 <div class="content-parent">
                     <h4>Contact Info</h4>
@@ -129,36 +183,48 @@
             <div id="options-container" class="content-parent">
                 <div class="floating-container content-parent">
                     <a href="/">
-                        <img src="../icons/icons8-home.svg" class="menu-icons">
+                        <img src="../icons/icons8-home.svg" class="menu-icons" alt="">
                         Home
                     </a>
                 </div>
                 <div class="floating-container content-parent">
                     <a href="/about">
-                        <img src="../icons/icons8-about.svg" class="menu-icons">
+                        <img src="../icons/icons8-about.svg" class="menu-icons" alt="">
                         About
                     </a>
                 </div>                
                 <div class="floating-container content-parent">
                     <a href="/gallery">
-                        <img src="../icons/icons8-image-gallery-100.png" class="menu-icons">
+                        <img src="../icons/icons8-image-gallery-100.png" class="menu-icons" alt="">
                         Gallery
                     </a>
                 </div>
                 <div class="floating-container content-parent">
                     <a href="/contact">
-                        <img src="../icons/icons8-talk-100.png" class="menu-icons">
+                        <img src="../icons/icons8-talk-100.png" class="menu-icons" alt="">
                         Contact
                     </a>
                 </div> 
                 <div class="floating-container content-parent">
                     <a href="/programs">
-                        <img src="../icons/icons8-construction-worker-100.png" class="menu-icons">
+                        <img src="../icons/icons8-construction-worker-100.png" class="menu-icons" alt="">
                         Programs
                     </a>
                 </div>
                 <!-- PBF-PLUS:menu:START -->
 <div class="floating-container content-parent">
+                    <a href="/legacy">
+                        <img src="../icons/icons8-caring-100.png" class="menu-icons" alt="">
+                        Our Story
+                    </a>
+                </div>
+                <div class="floating-container content-parent">
+                    <a href="/learn">
+                        <img src="../icons/icons8-talk-100.png" class="menu-icons" alt="">
+                        Learn
+                    </a>
+                </div>
+                <div class="floating-container content-parent">
                     <a href="/impact">
                         <img src="../icons/icons8-caring-100.png" class="menu-icons" alt="">
                         Our Impact
@@ -173,7 +239,7 @@
 <!-- PBF-PLUS:menu:END -->  
                 <div class="floating-container content-parent">
                     <a href="/donate">
-                        <img src="../icons/icons8-donate-100.png" class="menu-icons">
+                        <img src="../icons/icons8-donate-100.png" class="menu-icons" alt="">
                         Donate
                     </a>
                 </div>   

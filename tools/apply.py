@@ -18,6 +18,9 @@ DESC = {
     "volunteer": "Volunteer with the Peggy Beatrice Foundation at Serve-A-Soul.",
     "more-info": "More information about the Peggy Beatrice Foundation.",
     "impact": "Our impact since 2013: the journey, the programs and what comes next.",
+    "legacy": "Meet Grandma Peggy and Grandma Bea, the two Washington, D.C. grandmothers whose open doors inspired the Peggy Beatrice Foundation.",
+    "learn": "Interactive lessons in memory of Peggy and Beatrice: breathe free, know your pour, drink your water and the jazz-era Washington they knew.",
+    "partners": "Grant and sponsorship partnerships with the Peggy Beatrice Foundation: documented outcomes, program funding targets, theory of change and our grant packet.",
     "get-involved": "Volunteer, sponsor, donate supplies, host a hydration station or join the Peggy Beatrice Foundation social media team.",
 }
 
@@ -35,6 +38,18 @@ def put(s, name, html, before):
     return s[:i] + block + "\n" + s[i:]
 
 MENU = """<div class="floating-container content-parent">
+                    <a href="/legacy">
+                        <img src="../icons/icons8-caring-100.png" class="menu-icons" alt="">
+                        Our Story
+                    </a>
+                </div>
+                <div class="floating-container content-parent">
+                    <a href="/learn">
+                        <img src="../icons/icons8-talk-100.png" class="menu-icons" alt="">
+                        Learn
+                    </a>
+                </div>
+                <div class="floating-container content-parent">
                     <a href="/impact">
                         <img src="../icons/icons8-caring-100.png" class="menu-icons" alt="">
                         Our Impact
@@ -51,8 +66,17 @@ FOOT = """<div class="content-parent">
                 </div>
                 <div class="content-parent">
                     <a href="/get-involved">Get Involved</a>
+                </div>
+                <div class="content-parent">
+                    <a href="/legacy">Our Story</a>
+                </div>
+                <div class="content-parent">
+                    <a href="/learn">Learn</a>
+                </div>
+                <div class="content-parent">
+                    <a href="/partners">Funders and Partners</a>
                 </div>"""
-HEAD = '<link rel="stylesheet" href="/style/plus.css">\n            <script src="/script/plus.js" defer></script>'
+HEAD = '<link rel="stylesheet" href="/style/plus.css">\n            <link rel="stylesheet" href="/style/legacy.css">\n            <script src="/script/plus.js" defer></script>\n            <script src="/script/legacy.js" defer></script>'
 
 def chrome(s, key):
     s = put(s, "head", HEAD + f'\n            <meta name="description" content="{DESC[key]}">', "</head>")
@@ -61,8 +85,29 @@ def chrome(s, key):
     end = s.find("</div>", prog) + len("</div>")
     if "PBF-PLUS:menu:START" not in s:
         s = s[:end] + "\n                " + mark("menu", MENU) + s[end:]
+    else:
+        s = put(s, "menu", MENU, "")
     # footer: before the Contact Info heading
     s = put(s, "foot", FOOT, '<div class="content-parent">\n                    <h4>Contact Info</h4>')
+    return s
+
+SITE = "https://peggybeatricefoundation.org"
+OG_IMG = {"legacy": "/media/heritage/grandma-bea-restored-web.jpg", "learn": "/media/heritage/grandma-peggy-restored-web.jpg"}
+LD = """<script type="application/ld+json">{"@context":"https://schema.org","@type":"NGO","name":"Peggy Beatrice Foundation","url":"https://peggybeatricefoundation.org","logo":"https://peggybeatricefoundation.org/media/PBF%20Vector.png","foundingDate":"2013-03-29","description":"A Los Angeles 501(c)(3) restoring communities one family at a time through Serve-A-Soul, Hydrate With Heart, Backpack To School, A Creative Wonderland and holiday giving, in honor of the founder's grandmothers Peggy and Beatrice.","telephone":"+1-818-795-7139","email":"info@peggybeatricefoundation.org","areaServed":"Los Angeles, California","nonprofitStatus":"Nonprofit501c3","sameAs":["https://www.instagram.com/peggybeatricefoundation/","https://www.facebook.com/peggybeatricefoundation","https://x.com/peggybeatrice"]}</script>"""
+
+def finish(s, key):
+    """Social sharing tags, structured data and small audit fixes, on every page."""
+    title = re.search(r"<title>(.*?)</title>", s, re.S).group(1).strip()
+    path = "/" if key == "index" else "/" + key
+    img = SITE + OG_IMG.get(key, "/media/web/team-portrait.jpg")
+    og = "\n            ".join([
+        f'<meta property="og:type" content="website">', f'<meta property="og:site_name" content="Peggy Beatrice Foundation">',
+        f'<meta property="og:title" content="{title}">', f'<meta property="og:description" content="{DESC[key]}">',
+        f'<meta property="og:url" content="{SITE}{path}">', f'<meta property="og:image" content="{img}">',
+        '<meta name="twitter:card" content="summary_large_image">', f'<link rel="canonical" href="{SITE}{path}">'] + ([LD] if key == "index" else []))
+    s = put(s, "og", og, "</head>")
+    s = s.replace('class="menu-icons">', 'class="menu-icons" alt="">')
+    s = s.replace('href="/favicon-16x16.png"', 'href="/favicon/favicon-16x16.png"')
     return s
 
 def page_from(shell, key, title, body, loader="rgba(79, 43, 255, 1)"):
@@ -95,15 +140,24 @@ def main():
                 s = s[:start] + "\n" + mark("body", sections["gallery"]) + "\n            " + s[stop:]
             else:
                 s = put(s, "body", sections["gallery"], "")
+        elif k == "donate":
+            if "PBF-PLUS:give:START" in s:
+                s = put(s, "give", sections["give"], "")
+            else:
+                at = s.find("</header>") + len("</header>")
+                s = s[:at] + "\n" + mark("give", sections["give"]) + "\n" + s[at:]
         elif k == "volunteer":
             s = s.replace("Los Angleles", "Los Angeles").replace("MM/DD/YYY)", "MM/DD/YYYY)")
-        (SRC / f"{k}.html").write_text(s)
-    for key, title, loader in (("impact", "Our Impact", "rgba(44, 6, 79, 1)"), ("get-involved", "Get Involved", "rgba(231, 22, 197, 1)")):
-        shell = chrome(gallery_shell, key) if "PBF-PLUS:head" not in gallery_shell else gallery_shell
+        (SRC / f"{k}.html").write_text(finish(s, k))
+    shell = (SRC / "gallery.html").read_text()
+    for key, title, loader in (("impact", "Our Impact", "rgba(44, 6, 79, 1)"), ("get-involved", "Get Involved", "rgba(231, 22, 197, 1)"),
+                               ("legacy", "Our Grandmothers, Peggy and Beatrice", "rgba(20, 2, 42, 1)"), ("learn", "Learn with Peggy and Bea", "rgba(79, 43, 255, 1)"),
+                               ("partners", "Funders and Partners", "rgba(44, 6, 79, 1)")):
         s = page_from(shell, key, title, sections[key], loader)
         s = re.sub(r'<meta name="description" content="[^"]*">', f'<meta name="description" content="{DESC[key]}">', s)
-        (SRC / f"{key}.html").write_text(s)
-    print("applied to", len(PAGES) + 2, "pages")
+        s = re.sub(r'<!-- PBF-PLUS:og:START -->.*?<!-- PBF-PLUS:og:END -->\n?', "", s, flags=re.S)
+        (SRC / f"{key}.html").write_text(finish(s, key))
+    print("applied to", len(PAGES) + 5, "pages")
 
 if __name__ == "__main__":
     main()

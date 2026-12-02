@@ -30,6 +30,7 @@ const metrics = async() => {
 const night_mode_functionality = function(){
     //switch_UI_modes();
     const nightMode = document.getElementById("night-mode");
+    if (!nightMode) return;
     nightMode.addEventListener("click", (event) => {
         system_notification("Coming soon...", "You found an exciting new feature! Check back later to find out what.", true);
         //switch_UI_modes();
@@ -161,6 +162,7 @@ const toggle_hamburger = function(animation){
 
 const dismiss_notification_functionality = function(){
     const button = document.getElementById('notification-confirmation');
+    if (!button) return;
     button.addEventListener('click', () => system_notification("", "", false));
 }
 
