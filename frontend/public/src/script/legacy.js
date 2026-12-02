@@ -12,7 +12,7 @@
   };
   const money = (n) => "$" + Math.round(n).toLocaleString("en-US");
 
-  document.addEventListener("DOMContentLoaded", () => { fastReveal(); lazyBg(); lazyImg(); lazyPlay(); heroShow(); stage(); doors(); chain(); breathe(); pour(); hydrate(); quiz(); builder(); give(); });
+  document.addEventListener("DOMContentLoaded", () => { markCurrent(); fastReveal(); lazyBg(); lazyImg(); lazyPlay(); heroShow(); heartOfService(); stage(); doors(); chain(); breathe(); pour(); hydrate(); quiz(); builder(); give(); });
 
   /* ---------- Speed: lift the loading curtain early, load photos as they come near, play films only when seen ---------- */
   function fastReveal() {
@@ -25,6 +25,10 @@
     if (!("IntersectionObserver" in window)) { els.forEach(show); return; }
     const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { show(e.target); io.unobserve(e.target); } }), { rootMargin: "600px 0px" });
     els.forEach((el) => io.observe(el));
+  }
+  function markCurrent() {
+    const here = location.pathname.replace(/\.html$/, "").replace(/\/$/, "") || "/";
+    $$("#options-container a[href]").forEach((a) => { const h = a.getAttribute("href").replace(/\/$/, "") || "/"; if (h === here) { a.setAttribute("aria-current", "page"); a.classList.add("selected-page-highlight"); } });
   }
   function lazyImg() {
     const imgs = $$("img[data-lazy-src]"); if (!imgs.length) return;
@@ -42,6 +46,64 @@
       else v.pause();
     }), { threshold: 0.25 });
     vids.forEach((v) => io.observe(v));
+  }
+
+  /* ---------- The Heart of Service: 3D heart, orbiting impact numbers ---------- */
+  function heartOfService() {
+    const stage = $("[data-hos]"); if (!stage) return;
+    const heart = $(".hos-heart", stage), ring = $(".hos-ring", stage), cards = $$(".hos-ring button", stage);
+    const box = stage.closest(".hos"), num = $(".hos-num", box), title = $(".hos-title", box), text = $(".hos-text", box), link = $(".hos-link", box), count = $(".hos-count", box);
+    const N = cards.length, step = 360 / N;
+    // build the heart from stacked outline layers, which gives it real depth when it turns
+    const path = "M50 84C24 64 10 50 10 33 10 21 19 13 30 13c9 0 16 6 20 14 4-8 11-14 20-14 11 0 20 8 20 20 0 17-14 31-40 51z";
+    let layers = "";
+    for (let k = 0; k < 15; k++) {
+      const z = (k - 7) * 3, front = k === 14, back = k === 0;
+      const id = "hosg" + k;
+      layers += `<svg viewBox="0 0 100 100" style="transform:translateZ(${z}px)"><defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${front ? "#ff5fd8" : "#a1108a"}"/><stop offset=".55" stop-color="${front ? "#8b5cff" : "#4f2bff"}"/><stop offset="1" stop-color="${front ? "#36d6ff" : "#2c064f"}"/></linearGradient></defs><path d="${path}" fill="none" stroke="url(#${id})" stroke-width="${front || back ? 9 : 9.5}" stroke-linejoin="round" opacity="${front ? 1 : 0.9}"/></svg>`;
+    }
+    heart.innerHTML = layers;
+    cards.forEach((c, i) => c.parentElement.style.setProperty("--i", i));
+    const radius = () => (matchMedia("(max-width: 900px)").matches ? Math.min(150, stage.clientWidth * 0.36) : Math.min(260, stage.clientWidth * 0.4));
+    let ry = 0, target = null, hy = 0, tx = -16, txTarget = -16, at = 0, dragging = false, lastX = 0, visible = true, hovering = false;
+    const still = () => calm() || reduce;
+    const show = (i) => {
+      at = (i + N) % N; const c = cards[at];
+      cards.forEach((x, k) => x.setAttribute("aria-pressed", String(k === at)));
+      num.textContent = c.dataset.n; title.textContent = c.dataset.t; text.textContent = c.dataset.d;
+      link.href = c.dataset.h; link.textContent = c.dataset.l; count.textContent = `${at + 1} / ${N}`;
+      // bring the chosen card around to the front by the shortest way
+      let goal = -at * step; while (goal - ry > 180) goal -= 360; while (goal - ry < -180) goal += 360; target = goal;
+    };
+    const paint = () => {
+      stage.style.setProperty("--ry", ry.toFixed(2) + "deg"); stage.style.setProperty("--hy", hy.toFixed(2) + "deg"); stage.style.setProperty("--tx", tx.toFixed(2) + "deg");
+      ring.style.setProperty("--R", radius() + "px");
+      cards.forEach((c, i) => { const ang = ((i * step + ry) % 360 + 360) % 360; const facing = Math.cos(ang * Math.PI / 180); c.style.setProperty("--o", (0.35 + 0.65 * (facing + 1) / 2).toFixed(2)); c.parentElement.style.zIndex = Math.round(facing * 10) + 10; });
+    };
+    const tick = () => {
+      if (visible) {
+        if (target !== null) { ry += (target - ry) * 0.12; if (Math.abs(target - ry) < 0.05) { ry = target; target = null; } }
+        else if (!dragging && !hovering && !still()) ry -= 0.06;
+        if (!still()) hy += 0.5;
+        tx += (txTarget - tx) * 0.08;
+        paint();
+      }
+      requestAnimationFrame(tick);
+    };
+    cards.forEach((c, i) => c.addEventListener("click", () => show(i)));
+    $(".hos-prev", box).addEventListener("click", () => show(at - 1));
+    $(".hos-next", box).addEventListener("click", () => show(at + 1));
+    ring.addEventListener("keydown", (e) => { if (e.key === "ArrowRight") { show(at + 1); cards[at].focus(); e.preventDefault(); } if (e.key === "ArrowLeft") { show(at - 1); cards[at].focus(); e.preventDefault(); } });
+    stage.addEventListener("pointerdown", (e) => { if (e.target.closest("button")) return; dragging = true; lastX = e.clientX; target = null; stage.classList.add("dragging"); stage.setPointerCapture(e.pointerId); });
+    stage.addEventListener("pointermove", (e) => {
+      if (dragging) { ry += (e.clientX - lastX) * 0.35; lastX = e.clientX; }
+      else if (e.pointerType === "mouse" && !still()) { const r = stage.getBoundingClientRect(); txTarget = -16 - ((e.clientY - r.top) / r.height - 0.5) * 10; }
+    });
+    const end = () => { if (!dragging) return; dragging = false; stage.classList.remove("dragging"); show(Math.round(-ry / step)); };
+    stage.addEventListener("pointerup", end); stage.addEventListener("pointercancel", end);
+    stage.addEventListener("pointerenter", () => (hovering = true)); stage.addEventListener("pointerleave", () => { hovering = false; txTarget = -16; });
+    if ("IntersectionObserver" in window) new IntersectionObserver((es) => es.forEach((e) => (visible = e.isIntersecting)), { rootMargin: "100px" }).observe(stage);
+    show(0); ry = 0; target = null; paint(); requestAnimationFrame(tick);
   }
 
   /* ---------- Home hero: the team first, then Skid Row and the streets we serve ---------- */

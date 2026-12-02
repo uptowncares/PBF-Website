@@ -154,6 +154,10 @@ def finish(s, key):
         head, tail = s[:first + 3], s[first + 3:]
         tail = re.sub(r'<h1(?![^>]*aria-level)', '<h1 role="heading" aria-level="2"', tail)
         s = head + tail
+    # header: a real link instead of a clickable box
+    s = re.sub(r'(<div id="header-actions">\s*<div>)\s*Donate\s*(</div>)', r'\1<a class="pbf-give" href="/donate">Donate</a>\2', s)
+    # simpler menu: Contact lives in the chat button and footer, Donate in the header
+    s = re.sub(r'\s*<div class="floating-container content-parent">\s*<a href="/(?:contact|donate)">.*?</a>\s*</div>', '', s, flags=re.S)
     # images marked lazy wait until they are near the screen (lazyImg in legacy.js)
     def _lz(m):
         tag = m.group(0)
