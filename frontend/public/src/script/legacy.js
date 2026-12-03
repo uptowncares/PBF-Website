@@ -296,7 +296,7 @@
       { q: "Roughly how much of our daily water comes from food?", o: ["About one fifth", "None of it", "About half", "Almost all of it"], why: "Food supplies about 20 percent. Fruits and vegetables are especially watery." },
       { q: "Which is a common sign that your body needs more water?", o: ["Dark yellow urine", "Cold hands", "Hiccups", "Sneezing"], why: "Dark yellow urine, thirst, headache and tiredness can all signal you need water." },
       { q: "On a hot outreach day, what helps prevent heat illness?", o: ["Water, shade and rest", "Coffee and sun", "Skipping meals", "Heavy jackets"], why: "Drink water often, find shade and take breaks. That is part of every hydration station briefing." },
-      { q: "About how many bottles does Hydrate With Heart distribute each year?", o: ["100,000+", "500", "5,000", "1 million"], why: "More than 100,000 bottles a year, from more than 20 stations." },
+      { q: "What is the Hydrate With Heart community goal for clean water each year?", o: ["100,000+ bottles", "500 bottles", "5,000 bottles", "10 million bottles"], why: "The goal is 100,000+ bottles a year from 20+ hydration stations. The program is in development, and community support will get it there." },
       { q: "Which of these foods is mostly water?", o: ["Watermelon", "Crackers", "Peanut butter", "Bread"], why: "Watermelon is about 92 percent water." },
       { q: "Who can host a Hydrate With Heart station?", o: ["Schools, churches, teams and community events", "Only airports", "Only hospitals", "No one"], why: "Any school, church, shelter, team or event can request a station through Get Involved." },
     ],

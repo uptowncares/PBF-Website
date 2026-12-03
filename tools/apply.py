@@ -89,7 +89,7 @@ FOOT = """<div class="content-parent">
                 <div class="content-parent">
                     <a href="/about#board">Board of Directors</a>
                 </div>"""
-HEAD = '<link rel="stylesheet" href="/style/plus.css">\n            <link rel="stylesheet" href="/style/legacy.css">\n            <script src="/script/plus.js" defer></script>\n            <script src="/script/legacy.js" defer></script>'
+HEAD = '<link rel="stylesheet" href="/style/plus.css">\n            <link rel="stylesheet" href="/style/legacy.css">\n            <link rel="stylesheet" href="/style/focal.css">\n            <script src="/script/plus.js" defer></script>\n            <script src="/script/legacy.js" defer></script>'
 
 def chrome(s, key):
     s = put(s, "head", HEAD + f'\n            <meta name="description" content="{DESC[key]}">', "</head>")
@@ -225,6 +225,22 @@ def main():
             else:
                 at = s.find("</header>") + len("</header>")
                 s = s[:at] + "\n" + mark("give", sections["give"] + "\n" + sections["chain"].replace('id="link-arms"', 'id="link-arms-give"')) + "\n" + s[at:]
+        elif k == "more-info":
+            EMAIL_LINKS = """<div class="lg-live-links">
+                            <a class="pbf-btn pbf-btn-main" href="mailto:info@peggybeatricefoundation.org">Email us</a>
+                            <a class="pbf-btn pbf-btn-ghost" href="tel:18187957139">Call (818) 795-7139</a>
+                            <a class="pbf-btn pbf-btn-ghost" href="/contact">Send a message</a>
+                        </div>"""
+            SOCIAL_LINKS = """<div class="lg-live-links lg-social">
+                            <a class="lg-soc" href="https://www.instagram.com/peggybeatricefoundation/" target="_blank" rel="noopener"><img src="/icons/icons8-instagram-100.png" alt="" width="100" height="100"><span>Instagram<small>@peggybeatricefoundation</small></span><span class="pbf-sr"> (opens in a new tab)</span></a>
+                            <a class="lg-soc" href="https://www.facebook.com/peggybeatricefoundation" target="_blank" rel="noopener"><img src="/icons/icons8-facebook-logo-100.png" alt="" width="100" height="100"><span>Facebook<small>Peggy Beatrice Foundation</small></span><span class="pbf-sr"> (opens in a new tab)</span></a>
+                            <a class="lg-soc" href="https://x.com/peggybeatrice" target="_blank" rel="noopener"><img src="/icons/icons8-x-logo-100.png" alt="" width="100" height="100"><span>X<small>@peggybeatrice</small></span><span class="pbf-sr"> (opens in a new tab)</span></a>
+                        </div>"""
+            s = s.replace("you can email us at <strong>info@peggybeatricefoundation.org</strong>.", 'you can email us at <a href="mailto:info@peggybeatricefoundation.org"><strong>info@peggybeatricefoundation.org</strong></a>.')
+            s = s.replace("Follow us on \n                            Facebook, Twitter, and Instagram", "Follow us on \n                            Facebook, X and Instagram")
+            s = put(s, "more-info-live-social", SOCIAL_LINKS, "<!--SOCIAL LINKS NEED TO BE ADDED HERE-->")
+            anchor = '<div class="content-parent column-parent">\n                        <div class="content-parent">\n                            <div id="socials-icon"'
+            s = put(s, "more-info-live-email", EMAIL_LINKS, anchor)
         elif k == "volunteer":
             s = s.replace("Los Angleles", "Los Angeles").replace("MM/DD/YYY)", "MM/DD/YYYY)")
         (SRC / f"{k}.html").write_text(finish(s, k))
