@@ -13,7 +13,7 @@ DESC = {
     "about": "The mission, vision, founder and Board of Directors of the Peggy Beatrice Foundation.",
     "programs": "Serve-A-Soul, Hydrate With Heart, A Creative Wonderland, Backpack To School, Thanksgiving Love Baskets, Christmas Joy and Evening of Elegance.",
     "gallery": "Photos and videos from the Peggy Beatrice Foundation's journey since 2013.",
-    "contact": "Contact the Peggy Beatrice Foundation in Los Angeles: call (818) 795-7139 or email info@peggybeatricefoundation.org to volunteer, partner or give.",
+    "contact": "Contact the Peggy Beatrice Foundation in Los Angeles: email info@peggybeatricefoundation.org to volunteer, partner, give or ask a question.",
     "donate": "Give to the Peggy Beatrice Foundation: $75 fills a family's Thanksgiving table, $50 brings water and a hot meal. Secure giving through Stripe.",
     "volunteer": "Volunteer with the Peggy Beatrice Foundation at Serve-A-Soul.",
     "more-info": "More information about the Peggy Beatrice Foundation.",
@@ -106,7 +106,7 @@ def chrome(s, key):
 
 SITE = "https://peggybeatricefoundation.org"
 OG_IMG = {"hydrate-with-heart": "/media/web/hwh-bottle.jpg", "about": "/media/board/pierre-johnson.jpg", "legacy": "/media/heritage/grandma-bea-restored-web.jpg", "learn": "/media/heritage/grandma-peggy-restored-web.jpg"}
-LD = """<script type="application/ld+json">{"@context":"https://schema.org","@type":"NGO","name":"Peggy Beatrice Foundation","url":"https://peggybeatricefoundation.org","logo":"https://peggybeatricefoundation.org/media/PBF%20Vector.png","foundingDate":"2013-03-29","description":"A Los Angeles 501(c)(3) restoring communities one family at a time through Serve-A-Soul, Hydrate With Heart, Backpack To School, A Creative Wonderland and holiday giving, in honor of the founder's grandmothers, Grandma Peggy and Grandma Bea.","telephone":"+1-818-795-7139","email":"info@peggybeatricefoundation.org","areaServed":"Los Angeles, California","nonprofitStatus":"Nonprofit501c3","sameAs":["https://www.instagram.com/peggybeatricefoundation/","https://www.facebook.com/peggybeatricefoundation","https://x.com/peggybeatrice"]}</script>"""
+LD = """<script type="application/ld+json">{"@context":"https://schema.org","@type":"NGO","name":"Peggy Beatrice Foundation","url":"https://peggybeatricefoundation.org","logo":"https://peggybeatricefoundation.org/media/PBF%20Vector.png","foundingDate":"2013-03-29","description":"A Los Angeles 501(c)(3) restoring communities one family at a time through Serve-A-Soul, Hydrate With Heart, Backpack To School, A Creative Wonderland and holiday giving, in honor of the founder's grandmothers, Grandma Peggy and Grandma Bea.","email":"info@peggybeatricefoundation.org","areaServed":"Los Angeles, California","nonprofitStatus":"Nonprofit501c3","sameAs":["https://www.instagram.com/peggybeatricefoundation/","https://www.facebook.com/peggybeatricefoundation","https://x.com/peggybeatrice"]}</script>"""
 
 def finish(s, key):
     """Social sharing tags, structured data and small audit fixes, on every page."""
@@ -154,6 +154,9 @@ def finish(s, key):
         head, tail = s[:first + 3], s[first + 3:]
         tail = re.sub(r'<h1(?![^>]*aria-level)', '<h1 role="heading" aria-level="2"', tail)
         s = head + tail
+    # email-only footer: no phone number, and the email is a link
+    s = re.sub(r'\s*<div class="content-parent">\s*<p>\(818\) - 795 - 7139</p>\s*</div>', '', s)
+    s = s.replace('<p>info@peggybeatricefoundation.org</p>', '<p><a href="mailto:info@peggybeatricefoundation.org">info@peggybeatricefoundation.org</a></p>')
     # header: a real link instead of a clickable box
     s = re.sub(r'(<div id="header-actions">\s*<div>)\s*Donate\s*(</div>)', r'\1<a class="pbf-give" href="/donate">Donate</a>\2', s)
     # simpler menu: Contact lives in the chat button and footer, Donate in the header
@@ -228,7 +231,6 @@ def main():
         elif k == "more-info":
             EMAIL_LINKS = """<div class="lg-live-links">
                             <a class="pbf-btn pbf-btn-main" href="mailto:info@peggybeatricefoundation.org">Email us</a>
-                            <a class="pbf-btn pbf-btn-ghost" href="tel:18187957139">Call (818) 795-7139</a>
                             <a class="pbf-btn pbf-btn-ghost" href="/contact">Send a message</a>
                         </div>"""
             SOCIAL_LINKS = """<div class="lg-live-links lg-social">
