@@ -182,8 +182,8 @@
         box.classList.toggle("done", n >= max);
         const amt = n * per;
         if (n === 0) out.textContent = "Grandma is at the foot of the hill. Add the first link.";
-        else if (n < max) out.textContent = `${n} link${n > 1 ? "s" : ""}, $${amt}: water and a hot meal for ${n} neighbor${n > 1 ? "s" : ""}. ${max - n} more to reach Grandma.`;
-        else out.textContent = `The chain is complete: $${amt}, ${n} neighbors fed, and Grandma is at the top of the hill.`;
+        else if (n < max) out.textContent = `${n} link${n > 1 ? "s" : ""}, $${amt} of this week's $${per * max} Serve-A-Soul goal: about ${Math.round(n * 300 / max)} meals. ${max - n} more to reach Grandma.`;
+        else out.textContent = `The chain is complete: $${amt} meets this week's Serve-A-Soul goal and feeds 300 people. Grandma is at the top of the hill.`;
         add.disabled = n >= max;
         give.href = n <= 1 ? ONE : ANY;
         give.firstChild.textContent = n ? `Give $${amt} and link arms` : "Give and link arms";
