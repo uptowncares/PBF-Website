@@ -16,11 +16,12 @@
   document.documentElement.classList.add("pbf-js");
   if (calm) document.documentElement.classList.add("pbf-calm");
 
-  /* The form server sleeps when idle. Wake it as soon as a page with a form opens. */
-  const wake = () => { try { fetch(API + "/", { mode: "no-cors", cache: "no-store" }).catch(() => {}); } catch (e) {} };
+  /* The form server sleeps when idle. Wake it the moment a visitor starts a form, so pages load without a server call. */
+  let woke = false;
+  const wake = () => { if (woke) return; woke = true; try { fetch(API + "/", { mode: "no-cors", cache: "no-store" }).catch(() => {}); } catch (e) {} };
 
   document.addEventListener("DOMContentLoaded", () => {
-    if ($("form[data-pbf-form], form[name=contact-form], form[name=volunteer-form]")) wake();
+    document.querySelectorAll("form[data-pbf-form], form[name=contact-form], form[name=volunteer-form]").forEach((f) => { f.addEventListener("focusin", wake); f.addEventListener("pointerdown", wake); });
     reveal(); tilt(); motionSwitch(); sound(); archive(); forms(); year();
   });
 
@@ -58,6 +59,8 @@
     });
     document.body.appendChild(b);
     if (calm || reduce) $$("video[data-ambient]").forEach((v) => { v.removeAttribute("autoplay"); v.pause(); });
+    /* Decorative videos marked data-defer start after the page has loaded, so the first screen paints fast. */
+    else { const start = () => $$("video[data-defer]").forEach((v) => { v.muted = true; v.preload = "auto"; v.play().catch(() => {}); }); if (document.readyState === "complete") start(); else window.addEventListener("load", start, { once: true }); }
   }
 
   function sound() {

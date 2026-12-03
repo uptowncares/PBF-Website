@@ -303,3 +303,33 @@ footer a:hover .social-icon,footer a:focus-visible .social-icon{opacity:1}
   #logo-text-bttm{display:block!important}
   #logo-text-parent a{font-size:15px!important;line-height:1.05!important}
 }
+/* Audit 2026-12-03: card alignment, budget figures at phone width, journey tap targets */
+#actions{box-sizing:border-box!important;max-width:100%!important}
+#actions .action-card{box-sizing:border-box!important;justify-content:flex-start!important}
+#actions .action-card::before{flex:none;margin-bottom:.14em}
+#actions .action-card::after{margin-left:auto;padding-left:16px}
+.pj-stops::before{left:12px;right:12px;top:11px}
+.pj-stops button i{width:20px;height:20px}
+.pj-stops button::after{content:"";position:absolute;inset:-12px -8px}
+@media(max-width:480px){.ps-year b{font-size:clamp(17px,5vw,22px)}.ps-year span{font-size:13px;letter-spacing:.14em}}
+/* Audit 2026-12-03: small magenta text on light paper meets WCAG AA (4.5:1) */
+:root{--magenta-ink:#c4119f}
+#logo-text-bttm{color:var(--magenta-ink)!important}
+.pbf-give{background:var(--magenta-ink)!important}
+.pbf-kicker,.pp-stat .pp-label,.ps-panel .pp-label{color:var(--magenta-ink)!important}
+.pbf-band .pbf-kicker,.lg-impact .pbf-kicker,.lg-lab.dark .pbf-kicker{color:var(--magenta)!important}
+.pbf-copy h3{color:var(--ink)!important;text-shadow:none!important;font:900 clamp(26px,2.6vw,36px)/1.05 "Zain",Arial,sans-serif;margin:0 0 12px;text-align:left}
+/* Audit 2026-12-03: no sideways scroll on the older About, Contact, Volunteer and More Info layouts */
+body{overflow-x:hidden!important}
+@media(max-width:760px){
+  .offset-child.right-offset-child,.offset-child.left-offset-child{left:0!important;right:0!important;width:auto!important;max-width:100%!important;margin-left:12px!important;margin-right:12px!important;border-radius:24px!important;box-sizing:border-box!important;justify-content:center!important}
+  .offset-content-grandchild{margin-left:auto!important;margin-right:auto!important;max-width:100%!important;box-sizing:border-box!important}
+}
+@media(max-width:760px){
+  .offset-child .right-offset-grandchild,.offset-child .left-offset-grandchild{margin-left:0!important;margin-right:0!important;padding-left:18px!important;padding-right:18px!important;width:auto!important}
+  .offset-child .content-parent{max-width:100%!important;box-sizing:border-box!important}
+}
+.more-info .pbf-btn-ghost{color:#fff!important;border-color:rgba(255,255,255,.85)!important;background:transparent!important}
+.more-info .pbf-btn-ghost::before{background:#fff!important}
+@media(max-width:760px){.more-info > div{margin-left:0!important}.more-info > div > div{margin-right:0!important}.more-info .lg-live-links{padding:0 12px}}
+.ps-commit .pp-label{color:var(--magenta-ink)!important}

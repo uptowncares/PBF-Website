@@ -114,13 +114,16 @@
     }, { passive: false });
 
     // keyboard
-    vp.addEventListener("keydown", (e) => {
+    const onKey = (e) => {
       const k = e.key;
       if (k === "ArrowRight" || k === "PageDown") { e.preventDefault(); go(idx + 1); }
       else if (k === "ArrowLeft" || k === "PageUp") { e.preventDefault(); go(idx - 1); }
       else if (k === "Home") { e.preventDefault(); go(0); }
       else if (k === "End") { e.preventDefault(); go(n - 1); }
-    });
+    };
+    vp.addEventListener("keydown", onKey);
+    // the stop dots answer the same keys, and focus follows the active dot
+    dots.forEach((d) => d.addEventListener("keydown", (e) => { const before = idx; onKey(e); if (idx !== before && dots[idx]) dots[idx].focus(); }));
     // tabbing into a stop's link brings that stop into view
     stops.forEach((s, i) => s.addEventListener("focusin", () => { if (i !== idx) go(i); }));
     prev && prev.addEventListener("click", () => go(idx - 1));
@@ -164,6 +167,26 @@
     items.forEach((el) => io.observe(el));
   }
 
-  const start = () => { document.querySelectorAll("video[muted], .pp-manifesto video, .pj video").forEach((v) => { v.muted = true; }); footerBrand(); manifesto(); journey(); counters(); stewardship(); };
+  /* ---------- Menu: focus moves into the open menu, Tab stays inside, Escape closes ---------- */
+  function menu() {
+    const btn = document.getElementById("menu-button"), box = document.getElementById("options-container");
+    if (!btn || !box) return;
+    btn.setAttribute("aria-controls", "options-container");
+    if (!btn.hasAttribute("aria-expanded")) btn.setAttribute("aria-expanded", "false");
+    const isOpen = () => box.classList.contains("show-menu");
+    const links = () => Array.from(box.querySelectorAll("a[href]"));
+    new MutationObserver(() => { if (isOpen()) setTimeout(() => { const l = links()[0]; if (l) l.focus(); }, 60); })
+      .observe(box, { attributes: true, attributeFilter: ["class"] });
+    document.addEventListener("keydown", (e) => {
+      if (!isOpen()) return;
+      if (e.key === "Escape") { e.preventDefault(); btn.click(); btn.focus(); return; }
+      if (e.key !== "Tab") return;
+      const items = [btn].concat(links()), n = items.length, i = items.indexOf(document.activeElement);
+      e.preventDefault();
+      items[i < 0 ? 0 : (i + (e.shiftKey ? -1 : 1) + n) % n].focus();
+    });
+  }
+
+  const start = () => { document.querySelectorAll("video[muted], .pp-manifesto video, .pj video").forEach((v) => { v.muted = true; }); menu(); footerBrand(); manifesto(); journey(); counters(); stewardship(); };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
 })();

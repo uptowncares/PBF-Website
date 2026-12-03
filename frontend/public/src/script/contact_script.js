@@ -82,8 +82,10 @@ const send_contact_request = async(name, email, subject, message, inputs, textar
                 break;
         }
     }catch(error){
-        console.log(error);
-        system_notification("Please try again.", "There was a network issue sending that request.", true);
+        // The form server could not be reached: hand the message to the visitor's email app instead.
+        const body = message + "\n\nFrom: " + name + " (" + email + ")";
+        location.href = "mailto:info@peggybeatricefoundation.org?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+        system_notification("Your email app is opening", "Our form server did not answer, so we filled in an email to info@peggybeatricefoundation.org for you. Just press send.", true);
     }
     finally{
         clearTimeout(timer);

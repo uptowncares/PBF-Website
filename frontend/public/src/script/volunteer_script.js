@@ -166,8 +166,10 @@ const send_volunteer_request = async(name, email, date, event, description, inpu
                 break;
         }
     }catch(error){
-        console.log(error);
-        system_notification("please try again.", "There was a network issue sending that request", true);
+        // The form server could not be reached: hand the sign-up to the visitor's email app instead.
+        const body = "Volunteer sign-up\nName: " + name + "\nEmail: " + email + "\nProgram: " + event + "\nDate: " + date + "\nNotes: " + description;
+        location.href = "mailto:info@peggybeatricefoundation.org?subject=" + encodeURIComponent("Volunteer sign-up from " + name) + "&body=" + encodeURIComponent(body);
+        system_notification("Your email app is opening", "Our sign-up server did not answer, so we filled in an email to info@peggybeatricefoundation.org for you. Just press send.", true);
     }finally{
         clearTimeout(timer);
         if(animationInstance) loader.dismiss_loading(animationInstance);
