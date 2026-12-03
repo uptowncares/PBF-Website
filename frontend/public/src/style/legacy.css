@@ -587,3 +587,4 @@ p.lg-script,.pbf-feature p.lg-script{font:italic 400 clamp(24px, 2.6vw, 34px)/1.
 
 /* Grandmothers' photos on the timeline, framed on their faces */
 .pbf-timeline .lg-heritage{aspect-ratio:4/3;background-size:cover;background-position:50% 30%;filter:saturate(1.02)}
+.lg-board-label{display:block;width:100%!important;max-width:none!important;margin-left:auto!important;margin-right:auto!important;text-align:center!important;align-self:stretch}
