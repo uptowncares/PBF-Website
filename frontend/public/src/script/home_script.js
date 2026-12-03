@@ -44,7 +44,7 @@ const slideshow_transitions = function(){
         images[index].classList.add("show-hero-image");
         return;
     }
-    console.log("error: slideshow container missing !");
+    // Legacy hero slideshow is not on the 2027 home page; nothing to do.
     return;
 }
 

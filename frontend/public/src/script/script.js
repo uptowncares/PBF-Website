@@ -13,6 +13,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
 const metrics = async() => {
+    if(!/(^|\.)peggybeatricefoundation\.org$/.test(location.hostname)) return;
     if(!(sessionStorage.getItem("visitation"))){
         try{
             const response = await fetch("https://pbf-website.onrender.com/increment-visits", {
