@@ -584,3 +584,6 @@ p.lg-script,.pbf-feature p.lg-script{font:italic 400 clamp(24px, 2.6vw, 34px)/1.
 #legal h1{margin:8px 0 18px}
 #legal h2{font-size:clamp(15px,1.25vw,17px)!important;line-height:1.6!important;font-weight:400!important;text-align:left!important;margin:0 0 14px!important;max-width:none!important}
 #legal h2:first-of-type{font-weight:800!important;text-align:center!important}
+
+/* Grandmothers' photos on the timeline, framed on their faces */
+.pbf-timeline .lg-heritage{aspect-ratio:4/3;background-size:cover;background-position:50% 30%;filter:saturate(1.02)}
