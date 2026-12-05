@@ -2,7 +2,7 @@ require('dotenv/config');
 const express = require('express');
 const cors = require('cors');
 const postmark = require('postmark');
-const postmarkClient = new postmark.ServerClient(process.env["POSTMARK_TOKEN"]);
+const postmarkClient = process.env["POSTMARK_TOKEN"] ? new postmark.ServerClient(process.env["POSTMARK_TOKEN"]) : null;
 const app = express();
 const model = require('./model.js');
 const utils = require("./utils.js");
@@ -10,11 +10,16 @@ const PORT = process.env.PORT || 3000;
 
 app.use(express.json());
 app.use(cors({
-    origin : "https://peggybeatricefoundation.org",
+    origin : ["https://peggybeatricefoundation.org", "https://www.peggybeatricefoundation.org", "https://pbf-website-preview.vercel.app"],
     methods : ["POST", "OPTIONS", "PUT"],
     allowedHeaders : ["Content-Type"]
 }));
 
+
+// Health check: says only whether each setting is present, never its value.
+app.get('/health', (req, res) => {
+    res.json({ ok: true, database: Boolean(process.env["MONGO_DB_CONNECTION_STRING"]), email: Boolean(process.env["POSTMARK_TOKEN"]) });
+});
 
 app.post('/contact-us', async(req, res) => {
     if(req.body["name"] && req.body["email"] && req.body["subject"] && req.body["message"]){
@@ -482,7 +487,8 @@ app.post('/volunteer-registration', async(req, res) => {
                 </table>
                 `;
             try{
-                postmarkClient.sendEmail({
+                if (!postmarkClient) throw new Error("POSTMARK_TOKEN is not set");
+                await postmarkClient.sendEmail({
                     "From": "pierre@peggybeatricefoundation.org",
                     "To": email,
                     "Subject" :"PeggyBeatriceFoundation.org - Thank you for choosing to volunteer with us!" ,
@@ -506,8 +512,8 @@ app.post('/volunteer-registration', async(req, res) => {
     return;
 });
 
-app.put('/increment-visits', (req, res) => {
-    const result = model.increment_visits();
+app.put('/increment-visits', async (req, res) => {
+    const result = await model.increment_visits();
     if(!result){
         console.error("increment-visits DBMS error");
         res.sendStatus(500);
@@ -517,6 +523,9 @@ app.put('/increment-visits', (req, res) => {
     return;
 });
 
-app.listen(PORT, () => {
+// Runs on its own (Render: node server.js) and inside Vercel (api/index.js imports it).
+if (require.main === module) app.listen(PORT, () => {
     console.log("server listening on port", PORT);
 });
+
+module.exports = app;

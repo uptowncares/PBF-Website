@@ -3,9 +3,9 @@ const mongoose = require('mongoose');
 require('dotenv/config');
 
 
-mongoose.connect(
-    process.env['MONGO_DB_CONNECTION_STRING']
-);
+if (process.env['MONGO_DB_CONNECTION_STRING']) {
+    mongoose.connect(process.env['MONGO_DB_CONNECTION_STRING']).catch((error) => console.error("DB connection error", error.message));
+}
 const db = mongoose.connection;
 
 const contactSchema = mongoose.Schema({
@@ -39,7 +39,7 @@ const metricsModel = mongoose.model('metricsObject', metricsScehma, 'site-metric
 const add_new_volunteer = async(name, email, event, date, description) => {
     const newVolunteer = volunteerModel({name: name, email: email, event: event, date: date, description: description});
     try{
-        newVolunteer.save();
+        await newVolunteer.save();
         return true;
     }catch(error){
         console.log(error);
@@ -60,7 +60,7 @@ const remove_volunteer = async(name, email, event, date) => {
 const add_new_contact = async(name, email, subject, message) => {
     const newContact = contactModel({name: name, email: email, subject: subject, message: message});
     try{
-        newContact.save();
+        await newContact.save();
         return true;
     }catch(error){
         console.log(error);
@@ -70,7 +70,7 @@ const add_new_contact = async(name, email, subject, message) => {
 
 const increment_visits = async() => {
     try{
-        metricsModel.findOneAndUpdate({},
+        await metricsModel.findOneAndUpdate({},
         {$inc : {totalVisits : 1}},
         {returnDocument : 'after'});
         return true;
