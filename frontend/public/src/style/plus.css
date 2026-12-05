@@ -157,3 +157,7 @@
 .pbf-timeline h3{font-size:30px}
 .pbf-field{min-width:0}
 .pbf-field input,.pbf-field select,.pbf-field textarea{width:100%;box-sizing:border-box;margin:0}
+/* Skip link: hidden until a keyboard user tabs to it */
+.pbf-skip{position:fixed;left:12px;top:-60px;z-index:100000;padding:12px 18px;background:#2c064f;color:#fff;font-weight:700;border-radius:8px;text-decoration:none;transition:top .15s}
+.pbf-skip:focus{top:12px;outline:3px solid #ff7ad9;outline-offset:2px}
+#content:focus{outline:none}
