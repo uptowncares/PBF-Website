@@ -6,6 +6,7 @@ const postmarkClient = process.env["POSTMARK_TOKEN"] ? new postmark.ServerClient
 const app = express();
 const model = require('./model.js');
 const utils = require("./utils.js");
+const { sendThankYou } = require("./confirm.js");
 const PORT = process.env.PORT || 3000;
 
 app.use(express.json());
@@ -29,6 +30,7 @@ app.post('/contact-us', async(req, res) => {
         const mssg = req.body["message"];
         const result = await model.add_new_contact(name, email, subject, mssg);
         if(result){
+            await sendThankYou(postmarkClient, { name, email, subject, message: mssg }); // branded thank-you; never blocks the save
             res.status(201).json("success");
             return;
         }
