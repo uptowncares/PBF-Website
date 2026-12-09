@@ -57,7 +57,7 @@ header #logo-image{background-image:url("/media/pbf-heart.png")!important;border
 .pbf-motion:hover,.pbf-motion:focus-visible{opacity:1}
 
 /* Footer: a proper close */
-.pe-legal{font:700 12.5px/1.6 "Zain",Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#b9a6d6;margin-top:8px}
+footer p.pe-legal,.pe-legal{font:700 12.5px/1.6 "Zain",Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#b9a6d6;margin-top:8px;font-size:12.5px!important;color:#b9a6d6!important}
 
 @media (max-width:980px){.pe-cards{grid-template-columns:1fr}.pe-card{min-height:380px}.pe-pillars{grid-template-columns:1fr 1fr}}
 @media (max-width:560px){.pe-pillars{grid-template-columns:1fr}.pe-btn{width:100%}.pe-hero-actions{flex-direction:column}.pe-trust{gap:8px 16px;font-size:12px}}
@@ -65,7 +65,14 @@ header #logo-image{background-image:url("/media/pbf-heart.png")!important;border
 .pbf-calm .pe-card,.pbf-calm .pe-btn{transition:none!important}
 .pe-head h2,.pe-head p{text-align:left!important}
 .pe-head h2{margin-left:0!important;margin-right:0!important;padding:0!important}
-.pp-manifesto .pp-q::before,.pp-manifesto .pp-q::after{content:none!important}
+.pp-q::before,.pp-q::after,.pbf-kicker::before,.pbf-kicker::after{content:none!important}
 .pe-hero-copy{min-width:0;flex:1 1 auto;max-width:640px}
 @media (max-width:560px){.pp-manifesto-row{display:block}.pe-hero-copy{max-width:100%}.pe-hero-actions{width:100%;box-sizing:border-box;padding-right:0}.pe-btn{width:100%;box-sizing:border-box}.pp-manifesto-row .pp-down{margin-top:22px}}
 .pe-card .pe-kicker,.pe-card h3,.pe-card p{text-shadow:0 2px 18px rgba(22,5,31,.55)}
+
+/* Section headings from the older pages: sized as section titles, not page titles */
+h1[aria-level="2"]{font-size:clamp(30px,4.2vw,48px)!important;line-height:1.08!important;margin-top:0!important;margin-bottom:.4em!important}
+/* Intro lines under older page titles: read as a lead paragraph */
+.content-parent.column-parent > h1 ~ h2{font-size:clamp(19px,2vw,26px)!important;line-height:1.45!important;font-weight:500;max-width:40ch;margin:.2em auto .6em!important}
+/* More Info welcome photo: a proper full-width photo on phones */
+@media (max-width:700px){#welcome .offset-child{flex:1 1 100%!important;width:100%!important;padding:10px!important}#welcome .offset-child .media{width:100%!important;max-width:none!important;height:240px!important;min-height:240px!important;border-radius:18px!important;background-size:cover!important;background-position:center!important;margin:0!important;padding:0!important}}
