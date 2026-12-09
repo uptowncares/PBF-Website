@@ -1,0 +1,71 @@
+/* Peggy Beatrice Foundation: elite homepage layer (December 2026).
+   Brand: Zain, magenta / blue / cyan on deep purple ink and warm paper. Loaded after pinnacle.css. */
+
+/* Header: the heart mark, crisp at every size */
+header #logo-image{background-image:url("/media/pbf-heart.png")!important;border:0!important;width:44px!important;height:38px!important;background-size:contain!important}
+@media (max-width:700px){header #logo-image{width:34px!important;height:30px!important}}
+
+/* Hero: clear actions and a trust line */
+.pe-hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.pe-btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 28px;border-radius:999px;font:800 17px/1 "Zain",Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;transition:transform .3s var(--ease),box-shadow .3s var(--ease),background .3s}
+.pe-btn-main{background:var(--pbf-grad);color:#fff;box-shadow:0 18px 40px -18px rgba(231,22,197,.8)}
+.pe-btn-main:hover,.pe-btn-main:focus-visible{transform:translateY(-2px);box-shadow:0 24px 50px -18px rgba(231,22,197,.95)}
+.pe-btn-ghost{border:1.5px solid rgba(246,242,236,.7);color:var(--paper)}
+.pe-btn-ghost:hover,.pe-btn-ghost:focus-visible{background:rgba(246,242,236,.12)}
+.pe-btn:focus-visible{outline:3px solid var(--cyanish);outline-offset:3px}
+.pe-trust{list-style:none;display:flex;flex-wrap:wrap;gap:10px 22px;padding:0;margin:22px 0 0;font:700 13px/1.3 "Zain",Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#d9ccff}
+.pe-trust li{display:flex;align-items:center;gap:10px}
+.pe-trust li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--cyanish)}
+.pe-hero-copy{display:flex;flex-direction:column}
+
+/* Three ways to help */
+.pe-act{background:var(--paper);padding:clamp(70px,10vw,130px) clamp(18px,5vw,72px)}
+.pe-head{max-width:1240px;margin:0 auto 42px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px}
+.pe-kicker{font:700 13px/1.4 "Zain",Arial,sans-serif;letter-spacing:.26em;text-transform:uppercase;color:var(--magenta-ink,#c4119f);margin:0 0 12px}
+.pe-head h2{font:900 clamp(38px,5vw,72px)/.95 "Zain",Arial,sans-serif;letter-spacing:-.02em;margin:0;color:var(--ink);max-width:14ch}
+.pe-head h2 em{font-style:normal;background:var(--pbf-grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.pe-head p{max-width:44ch;font-size:clamp(17px,1.3vw,20px);line-height:1.55;color:#3b2a47;margin:0}
+.pe-cards{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.pe-card{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:460px;border-radius:22px;overflow:hidden;color:#fff;text-decoration:none;background:var(--ink) center/cover no-repeat;box-shadow:var(--pbf-glow);isolation:isolate;transition:transform .45s var(--ease)}
+.pe-card::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(22,5,31,.05) 20%,rgba(22,5,31,.55) 55%,rgba(22,5,31,.94) 100%);z-index:-1}
+.pe-card:hover,.pe-card:focus-visible{transform:translateY(-6px)}
+.pe-card:focus-visible{outline:3px solid var(--magenta);outline-offset:4px}
+.pe-card-in{padding:28px 28px 30px}
+.pe-card .pe-kicker{color:var(--cyanish)}
+.pe-card h3{font:900 clamp(28px,2.4vw,36px)/1 "Zain",Arial,sans-serif;margin:0 0 12px;color:#fff}
+.pe-card p{font-size:17px;line-height:1.5;margin:0 0 20px;color:#ece4f5}
+.pe-go{display:inline-flex;align-items:center;gap:10px;font:800 15px/1 "Zain",Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#fff}
+.pe-go span{display:inline-grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--pbf-grad);font-size:18px;letter-spacing:0;transition:transform .3s var(--ease)}
+.pe-card:hover .pe-go span{transform:translateX(4px)}
+
+/* Built to be trusted */
+.pe-trust-band{background:var(--ink);color:var(--paper);padding:clamp(64px,8vw,110px) clamp(18px,5vw,72px)}
+.pe-trust-band .pe-head h2{color:var(--paper)}
+.pe-trust-band .pe-head p{color:#d9ccf0}
+.pe-trust-band .pe-kicker{color:var(--cyanish)}
+.pe-pillars{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(246,242,236,.14);border:1px solid rgba(246,242,236,.14);border-radius:20px;overflow:hidden}
+.pe-pillar{background:var(--ink);padding:30px 26px 28px;text-decoration:none;color:var(--paper);display:flex;flex-direction:column;gap:10px;transition:background .3s}
+.pe-pillar:hover,.pe-pillar:focus-visible{background:#22082f}
+.pe-pillar:focus-visible{outline:3px solid var(--cyanish);outline-offset:-3px}
+.pe-pillar b{font:900 24px/1.05 "Zain",Arial,sans-serif;color:#fff}
+.pe-pillar span{font-size:15.5px;line-height:1.5;color:#cfc2e6}
+.pe-pillar i{font-style:normal;margin-top:auto;padding-top:10px;font:800 13px/1 "Zain",Arial,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--cyanish)}
+.pe-dot{width:38px;height:38px;border-radius:12px;background:var(--pbf-grad);display:grid;place-items:center;font:900 17px/1 "Zain",Arial,sans-serif;color:#fff;margin-bottom:6px}
+
+/* Quieter floating controls */
+.pbf-motion{left:16px!important;right:auto!important;bottom:16px!important;min-height:36px!important;padding:0 12px!important;font-size:13px!important;opacity:.85;border-width:1.5px!important}
+.pbf-motion:hover,.pbf-motion:focus-visible{opacity:1}
+
+/* Footer: a proper close */
+.pe-legal{font:700 12.5px/1.6 "Zain",Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#b9a6d6;margin-top:8px}
+
+@media (max-width:980px){.pe-cards{grid-template-columns:1fr}.pe-card{min-height:380px}.pe-pillars{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.pe-pillars{grid-template-columns:1fr}.pe-btn{width:100%}.pe-hero-actions{flex-direction:column}.pe-trust{gap:8px 16px;font-size:12px}}
+@media (prefers-reduced-motion:reduce){.pe-card,.pe-btn,.pe-go span{transition:none}}
+.pbf-calm .pe-card,.pbf-calm .pe-btn{transition:none!important}
+.pe-head h2,.pe-head p{text-align:left!important}
+.pe-head h2{margin-left:0!important;margin-right:0!important;padding:0!important}
+.pp-manifesto .pp-q::before,.pp-manifesto .pp-q::after{content:none!important}
+.pe-hero-copy{min-width:0;flex:1 1 auto;max-width:640px}
+@media (max-width:560px){.pp-manifesto-row{display:block}.pe-hero-copy{max-width:100%}.pe-hero-actions{width:100%;box-sizing:border-box;padding-right:0}.pe-btn{width:100%;box-sizing:border-box}.pp-manifesto-row .pp-down{margin-top:22px}}
+.pe-card .pe-kicker,.pe-card h3,.pe-card p{text-shadow:0 2px 18px rgba(22,5,31,.55)}
